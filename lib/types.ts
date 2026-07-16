@@ -2,7 +2,8 @@ export type ProductCategory =
   | "shrimp-prawns"
   | "fish"
   | "cephalopods"
-  | "crab-lobster";
+  | "crab-lobster"
+  | "shellfish";
 
 export type ProcessingType =
   | "whole-round"

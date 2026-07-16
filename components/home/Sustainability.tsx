@@ -28,7 +28,7 @@ export function Sustainability() {
       <div className="grid gap-12 overflow-hidden rounded-3xl bg-navy-800 lg:grid-cols-2">
         <div className="relative min-h-[280px]">
           <Image
-            quality={95}
+            quality={82}
             src="/images/harvest/shrimp-harvest-03-inspection.jpg"
             alt="A worker inspects freshly harvested shrimp for quality at the source"
             fill

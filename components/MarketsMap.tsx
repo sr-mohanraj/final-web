@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
 import markets from "@/data/markets.json";
 
@@ -16,6 +17,9 @@ const MARKER_POSITIONS: Record<string, { top: string; left: string }> = {
 };
 
 export function MarketsMap({ compact = false }: { compact?: boolean }) {
+  const reduceMotion = useReducedMotion();
+  const [activeId, setActiveId] = useState<string | null>(null);
+
   return (
     <div className="grid gap-10 lg:grid-cols-[1.1fr,1fr] lg:items-center lg:gap-16">
       <div className="relative mx-auto aspect-square w-full max-w-md">
@@ -42,24 +46,34 @@ export function MarketsMap({ compact = false }: { compact?: boolean }) {
 
         {markets.regions.map((region, i) => {
           const pos = MARKER_POSITIONS[region.id] ?? { top: "50%", left: "50%" };
+          const active = activeId === region.id;
           return (
-            <motion.div
+            <motion.button
               key={region.id}
-              initial={{ opacity: 0, scale: 0.6 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              type="button"
+              onClick={() => setActiveId(active ? null : region.id)}
+              aria-label={region.name}
+              aria-pressed={active}
+              initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
+              whileInView={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.1 }}
-              className="group absolute -translate-x-1/2 -translate-y-1/2"
+              className="focus-ring group absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
               style={{ top: pos.top, left: pos.left }}
             >
               <span className="relative flex h-3 w-3">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-500 opacity-50 group-hover:opacity-80" />
                 <span className="relative inline-flex h-3 w-3 rounded-full bg-teal-600 ring-2 ring-white dark:ring-navy-900" />
               </span>
-              <span className="pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-navy-900 px-2 py-1 text-[10px] font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 dark:bg-white dark:text-navy-900">
+              <span
+                className={clsx(
+                  "pointer-events-none absolute left-1/2 top-full mt-1.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-navy-900 px-2 py-1 text-[10px] font-medium text-white shadow-lg transition-opacity dark:bg-white dark:text-navy-900",
+                  active ? "opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                )}
+              >
                 {region.name}
               </span>
-            </motion.div>
+            </motion.button>
           );
         })}
       </div>
@@ -82,7 +96,7 @@ export function MarketsMap({ compact = false }: { compact?: boolean }) {
               ))}
             </div>
             {!compact && (
-              <p className="mt-3 text-xs text-navy-400 dark:text-ice-400">{region.notes}</p>
+              <p className="mt-3 text-xs text-navy-500 dark:text-ice-300">{region.notes}</p>
             )}
           </div>
         ))}

@@ -6,11 +6,16 @@ import { CatalogClient } from "@/components/products/CatalogClient";
 import products from "@/data/products.json";
 import type { Product } from "@/lib/types";
 
+const title = "Product Catalog";
+const description =
+  "Browse United Enterprises' full seafood export catalog - shrimp, prawns, fish, cephalopods, crab, lobster, and shellfish, filterable by processing type.";
+
 export const metadata: Metadata = {
-  title: "Product Catalog",
-  description:
-    "Browse United Enterprises' full seafood export catalog - shrimp, prawns, fish, cephalopods, crab, and lobster, filterable by processing type.",
+  title,
+  description,
   alternates: { canonical: "/products" },
+  openGraph: { title: `${title} | United Enterprises`, description, type: "website" },
+  twitter: { card: "summary", title: `${title} | United Enterprises`, description },
 };
 
 export default function ProductsPage() {
@@ -18,6 +23,7 @@ export default function ProductsPage() {
     <section className="container-page py-16 sm:py-24">
       <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <SectionHeading
+          as="h1"
           eyebrow="Catalog"
           title="Our full product range"
           description="Filter by species category, processing type, or search directly. Every listing links to a detailed spec sheet and quote request."
@@ -32,6 +38,10 @@ export default function ProductsPage() {
       </div>
 
       <div className="mt-12">
+        {/* Visually-hidden: keeps heading levels sequential (h1 above, ProductCard's h3
+            inside the grid below) without duplicating the visible "Our full product range"
+            title on screen. */}
+        <h2 className="sr-only">Catalog results</h2>
         <Suspense fallback={<div className="h-96" />}>
           <CatalogClient products={products as Product[]} />
         </Suspense>

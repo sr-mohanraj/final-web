@@ -18,25 +18,25 @@ export function TopBar() {
         <div className="flex items-center gap-4">
           <a
             href={`tel:${company.contact.phone.replace(/\s/g, "")}`}
-            className="focus-ring inline-flex items-center gap-1.5 text-white/85 hover:text-white"
+            className="focus-ring relative inline-flex items-center gap-1.5 text-white/85 hover:text-white before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-['']"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden />
             <span className="hidden md:inline">{company.contact.phone}</span>
           </a>
           <a
             href={`mailto:${company.contact.email}`}
-            className="focus-ring hidden items-center gap-1.5 text-white/85 hover:text-white md:inline-flex"
+            className="focus-ring relative hidden items-center gap-1.5 text-white/85 hover:text-white before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-[''] md:inline-flex"
           >
             <Mail className="h-3.5 w-3.5" aria-hidden />
             {company.contact.email}
           </a>
-          <span className="flex items-center gap-2.5 border-l border-white/20 pl-4">
+          <span className="flex items-center gap-3.5 border-l border-white/20 pl-4">
             <a
               href={company.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring text-white/85 hover:text-white"
-              aria-label="United Enterprises on LinkedIn (placeholder link)"
+              className="focus-ring relative text-white/85 hover:text-white before:absolute before:-inset-2.5 before:content-['']"
+              aria-label="United Enterprises on LinkedIn"
             >
               <Linkedin className="h-3.5 w-3.5" aria-hidden />
             </a>
@@ -44,8 +44,8 @@ export function TopBar() {
               href={company.social.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring text-white/85 hover:text-white"
-              aria-label="United Enterprises on Facebook (placeholder link)"
+              className="focus-ring relative text-white/85 hover:text-white before:absolute before:-inset-2.5 before:content-['']"
+              aria-label="United Enterprises on Facebook"
             >
               <Facebook className="h-3.5 w-3.5" aria-hidden />
             </a>
@@ -53,8 +53,8 @@ export function TopBar() {
               href={company.social.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="focus-ring text-white/85 hover:text-white"
-              aria-label="United Enterprises on Instagram (placeholder link)"
+              className="focus-ring relative text-white/85 hover:text-white before:absolute before:-inset-2.5 before:content-['']"
+              aria-label="United Enterprises on Instagram"
             >
               <Instagram className="h-3.5 w-3.5" aria-hidden />
             </a>

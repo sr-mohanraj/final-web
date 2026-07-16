@@ -41,10 +41,7 @@ Create a `.env.local` for local overrides (all optional):
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL used for metadata, sitemap, and JSON-LD. Defaults to a placeholder URL. |
 | `RFQ_WEBHOOK_URL` | POST endpoint (Zapier, Make, CRM, email API) that receives quote requests submitted via `/api/rfq`. Without it, submissions are validated and logged server-side only. |
 | `NEWSLETTER_WEBHOOK_URL` | Same idea for newsletter signups via `/api/newsletter`. |
-
-To wire up analytics, add your GA4 measurement ID and drop the standard gtag snippet into
-`app/layout.tsx` (a clearly marked spot is not yet present on purpose — add it once you have
-a real GA4 property so no placeholder tracking ID ships to production).
+| `NEXT_PUBLIC_GA_ID` | GA4 measurement ID (e.g. `G-XXXXXXXXXX`). `components/Analytics.tsx` renders nothing at all unless this is set, so no placeholder tracking ID ships to production — set it once a real GA4 property exists and analytics activate automatically, no code changes needed. |
 
 ## Content editing (no code required)
 
@@ -93,12 +90,25 @@ site. They have been removed:
   with existing genuine, watermark-free photos of the client's own harvest and cold storage
   facility.
 
+### Hero video considered and rejected (2026-07-17)
+
+`images for website/united enterprises website/landing page 1.mp4` and `landing page 2.mp4`
+look like real footage shot for this site at first glance (the folder is literally named
+"united enterprises website", filenames are "landing page 1/2"), but they are actually a
+screen recording of an unrelated website template/theme demo — a "MENU / ABOUT / PROMO" nav
+bar, a shopping cart icon, and a large "salmon" text overlay from someone else's UI are baked
+into the video frame. Not United Enterprises content, not appropriate for this site regardless
+of licensing. The Hero stays the existing image crossfade. If the client wants a video hero,
+it needs real footage of the harbour/factory shot specifically for that purpose — check any
+future video the same way photos are checked above (actually watch it, don't trust the
+filename).
+
 Before adding any new stock photography, check the image for a visible watermark and confirm
 the license actually covers commercial web use — a downloaded "preview" image is not licensed.
 
-### Regenerating icons / PDFs / image quality
+### Regenerating icons / PDFs / image quality / splash screens
 
-Three scripts regenerate derived assets from source files — re-run them if the logo, product
+Four scripts regenerate derived assets from source files — re-run them if the logo, product
 data, or photography changes:
 
 ```bash
@@ -108,13 +118,23 @@ node scripts/generate-pdfs.mjs    # rebuilds public/documents/catalog.pdf and th
                                    # certification placeholder PDFs from data/*.json
 node scripts/enhance-images.mjs   # upscales (Lanczos3) + sharpens + re-encodes any photo in
                                    # public/images below 2400px on its long edge
+node scripts/generate-splash.mjs  # rebuilds public/splash/* (iOS "Add to Home Screen" launch
+                                   # screens) from the same transparent logo mark
 ```
 
-All three are one-off Node scripts (using `sharp` and `pdf-lib`), not part of the build pipeline.
+All four are one-off Node scripts (using `sharp` and `pdf-lib`), not part of the build pipeline.
+
+**On the iOS splash screens:** `public/splash/` covers 9 representative device sizes (common
+iPhone SE/standard/Pro Max classes and iPad sizes), linked from `app/layout.tsx`'s
+`metadata.icons.other` via `apple-touch-startup-image` + a `media` query matching each device's
+exact width/height/pixel-ratio — iOS has no fallback for an unmatched device, so a phone outside
+this list just skips the custom splash and shows a plain themed screen for a moment instead of
+looking broken. Re-run `generate-splash.mjs` with updated dimensions if Apple ships new device
+sizes this list doesn't cover yet.
 
 **A note on image resolution:** every photo on the site has been upscaled to at least 2400px
-on its long edge and re-encoded at quality 95 via `scripts/enhance-images.mjs`, and every
-`next/image` usage is set to `quality={95}`. This is the practical ceiling for these source
+on its long edge and re-encoded at quality 95 via `scripts/enhance-images.mjs` — that's the
+archival/source quality stored on disk. This is the practical ceiling for these source
 files — several of the original photos (phone snapshots, small stock images) were under
 400px wide, and no amount of upscaling recovers detail that was never captured. Upscaling
 them to true 8K (7680×4320) would multiply that softness across a much larger canvas and look
@@ -122,6 +142,14 @@ worse, not better, than the current output. For genuinely 8K-sharp photography, 
 would need new professional shoots at that resolution, or the (much smaller) subset of photos
 that are already high-res could be used as full-bleed hero imagery where the extra resolution
 actually matters.
+
+Every `next/image` usage is set to `quality={82}` (down from an earlier `95`) — that's the
+separate, *runtime* quality Next re-encodes at when serving a resized copy to the browser, not
+the stored source quality above. A Lighthouse run flagged the hero's largest-contentful-paint
+image at 239KB with ~156KB (65%) of that flagged as pure compression waste with no visible
+quality difference — 95 was well past the point of diminishing returns for photographic
+JPEG/WebP content. 82 is the standard "imperceptible loss, meaningfully smaller" sweet spot;
+raise it back per-image if a specific photo visibly benefits from it.
 
 ## PWA install testing
 

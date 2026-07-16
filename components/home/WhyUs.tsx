@@ -33,7 +33,7 @@ export function WhyUs() {
         <Reveal>
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-card-hover sm:aspect-[5/4] lg:aspect-[4/5]">
             <Image
-              quality={95}
+              quality={82}
               src="/images/facility/cold-storage-03-racking.jpg"
               alt="Interior of United Enterprises' cold storage facility, showing racking inside a freezer room"
               fill

@@ -6,11 +6,16 @@ import { Reveal } from "@/components/Reveal";
 import { MarketsMap } from "@/components/MarketsMap";
 import markets from "@/data/markets.json";
 
+const title = "Export & Global Markets";
+const description =
+  "United Enterprises ships frozen seafood to buyers across the Middle East, Southeast Asia, East Asia, Europe, Africa, and South Asia, with full export documentation support.";
+
 export const metadata: Metadata = {
-  title: "Export & Global Markets",
-  description:
-    "United Enterprises ships frozen seafood to buyers across the Middle East, Southeast Asia, East Asia, Europe, Africa, and South Asia, with full export documentation support.",
+  title,
+  description,
   alternates: { canonical: "/export" },
+  openGraph: { title: `${title} | United Enterprises`, description, type: "website" },
+  twitter: { card: "summary", title: `${title} | United Enterprises`, description },
 };
 
 const portIcons = [Anchor, Anchor, Plane];
@@ -21,7 +26,7 @@ export default function ExportPage() {
       <section className="relative overflow-hidden bg-navy-900 py-24 text-white sm:py-28">
         <div className="absolute inset-0 opacity-25">
           <Image
-            quality={95}
+            quality={82}
             src="/images/hero/frozen-fish-retail.webp"
             alt=""
             fill
@@ -70,7 +75,7 @@ export default function ExportPage() {
                       {port.name}
                     </h3>
                     <p className="mt-1 text-sm text-navy-500 dark:text-ice-300">{port.type}</p>
-                    <p className="mt-2 text-xs text-navy-400 dark:text-ice-400">{port.distanceFromFacility}</p>
+                    <p className="mt-2 text-xs text-navy-500 dark:text-ice-300">{port.distanceFromFacility}</p>
                   </div>
                 </Reveal>
               );

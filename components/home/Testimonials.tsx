@@ -18,13 +18,13 @@ export function Testimonials() {
                 </blockquote>
                 <figcaption className="mt-5 border-t border-navy-100 pt-4 text-sm dark:border-navy-700">
                   <span className="block font-semibold text-navy-800 dark:text-ice-100">{t.author}</span>
-                  <span className="text-navy-400 dark:text-ice-400">{t.company}</span>
+                  <span className="text-navy-500 dark:text-ice-300">{t.company}</span>
                 </figcaption>
               </figure>
             </Reveal>
           ))}
         </div>
-        <p className="mt-8 text-center text-xs text-navy-400 dark:text-ice-400">
+        <p className="mt-8 text-center text-xs text-navy-500 dark:text-ice-300">
           Testimonials shown are placeholders for demonstration - to be replaced with real buyer quotes.
         </p>
       </div>

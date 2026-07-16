@@ -30,7 +30,7 @@ export function InstallBanner() {
       <button
         type="button"
         onClick={dismiss}
-        className="focus-ring absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full text-navy-400 hover:bg-navy-100 dark:text-ice-400 dark:hover:bg-navy-700"
+        className="focus-ring absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full text-navy-500 hover:bg-navy-100 dark:text-ice-300 dark:hover:bg-navy-700"
         aria-label="Dismiss install prompt"
       >
         <X className="h-4 w-4" aria-hidden />

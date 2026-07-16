@@ -21,13 +21,25 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const product = products.find((p) => p.id === params.id);
   if (!product) return {};
+  const title = product.name;
+  const description = `${product.name} (${product.scientificName}) - ${product.description}`;
   return {
-    title: product.name,
-    description: `${product.name} (${product.scientificName}) - ${product.description}`,
+    title,
+    description,
     alternates: { canonical: `/products/${product.id}` },
-    openGraph: product.image
-      ? { images: [{ url: product.image }] }
-      : undefined,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      images: product.image
+        ? [{ url: product.image }]
+        : [{ url: "/images/brand/logomark-square.png", width: 1024, height: 1024, alt: "United Enterprises logo" }],
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+    },
   };
 }
 
@@ -79,7 +91,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-card-hover">
           {product.image ? (
             <Image
-              quality={95}
+              quality={82}
               src={product.image}
               alt={product.imageAlt}
               fill
@@ -99,30 +111,30 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           <h1 className="mt-4 font-display text-3xl font-bold text-navy-800 dark:text-ice-100 sm:text-4xl">
             {product.name}
           </h1>
-          <p className="mt-1 text-base italic text-navy-400 dark:text-ice-400">{product.scientificName}</p>
+          <p className="mt-1 text-base italic text-navy-500 dark:text-ice-300">{product.scientificName}</p>
           <p className="mt-5 leading-relaxed text-navy-600 dark:text-ice-300">{product.description}</p>
 
           <dl className="mt-8 grid gap-4 rounded-2xl border border-navy-100 bg-white p-6 dark:border-navy-700 dark:bg-navy-800 sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400 dark:text-ice-400">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-500 dark:text-ice-300">
                 Sizing / Count
               </dt>
               <dd className="mt-1 text-sm text-navy-700 dark:text-ice-200">{product.sizes.join(", ")}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400 dark:text-ice-400">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-500 dark:text-ice-300">
                 Packing
               </dt>
               <dd className="mt-1 text-sm text-navy-700 dark:text-ice-200">{product.packing}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400 dark:text-ice-400">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-500 dark:text-ice-300">
                 Shelf Life
               </dt>
               <dd className="mt-1 text-sm text-navy-700 dark:text-ice-200">{product.shelfLife}</dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-400 dark:text-ice-400">
+              <dt className="text-xs font-semibold uppercase tracking-wide text-navy-500 dark:text-ice-300">
                 Processing Types
               </dt>
               <dd className="mt-1 flex flex-wrap gap-1.5">
@@ -139,7 +151,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
           </dl>
 
           <div className="mt-6">
-            <p className="text-xs font-semibold uppercase tracking-wide text-navy-400 dark:text-ice-400">
+            <p className="text-xs font-semibold uppercase tracking-wide text-navy-500 dark:text-ice-300">
               Certifications
             </p>
             <div className="mt-2 flex flex-wrap gap-3">

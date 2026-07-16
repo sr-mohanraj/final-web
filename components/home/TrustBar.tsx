@@ -48,7 +48,7 @@ export function TrustBar() {
           </Reveal>
         ))}
       </div>
-      <p className="container-page mt-8 text-center text-xs text-navy-400 dark:text-ice-400">
+      <p className="container-page mt-8 text-center text-xs text-navy-500 dark:text-ice-300">
         Figures shown are placeholders for demonstration - to be replaced with verified company data.
       </p>
     </section>

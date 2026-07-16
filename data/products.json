@@ -280,6 +280,7 @@
     ],
     "image": "/images/products/cuttlefish.webp",
     "imageAlt": "Illustration of a whole cuttlefish showing its mantle and tentacles",
+    "description": "Whole-cleaned cuttlefish with mantle and tentacles intact, block-frozen to preserve texture for grilling, frying, or stuffed preparations.",
     "featured": false
   },
   {
@@ -304,6 +305,7 @@
     ],
     "image": "/images/products/octopus.jpg",
     "imageAlt": "Whole octopus with curled tentacles on a plain background",
+    "description": "Whole octopus, cleaned and tenderized for consistent bite, IQF or ice-glazed to buyer specification for grill and salad applications.",
     "featured": false
   },
   {
@@ -327,6 +329,7 @@
     ],
     "image": "/images/products/mud-crab.jpg",
     "imageAlt": "Whole cooked mud crab on a plain background, shown for species reference",
+    "description": "Mud crab sourced from coastal backwater farms, frozen-alive or in clusters to preserve the sweet, dense meat prized by buyers.",
     "featured": false
   },
   {
@@ -351,6 +354,32 @@
     ],
     "image": "/images/products/spiny-lobster.jpg",
     "imageAlt": "Whole cooked spiny lobster on a plain background, shown for species reference",
+    "description": "Spiny lobster, sold whole or as individually wrapped tails, frozen to preserve texture for the premium foodservice trade.",
     "featured": true
+  },
+  {
+    "id": "green-mussel",
+    "name": "Green Mussel",
+    "scientificName": "Perna viridis",
+    "category": "shellfish",
+    "processingTypes": [
+      "whole-cleaned",
+      "iqf",
+      "block-frozen"
+    ],
+    "sizes": [
+      "40-60 count/kg",
+      "60-80 count/kg",
+      "80-100 count/kg"
+    ],
+    "packing": "1kg IQF pouches or 10kg block-frozen master carton",
+    "shelfLife": "12 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": null,
+    "imageAlt": "",
+    "description": "Rope-cultured green mussels from backwater farms, cleaned and frozen whole or shucked to buyer specification.",
+    "featured": false
   }
 ]

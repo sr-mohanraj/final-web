@@ -5,6 +5,7 @@ export const CATEGORY_LABELS: Record<ProductCategory, string> = {
   fish: "Fish",
   cephalopods: "Cephalopods",
   "crab-lobster": "Crab & Lobster",
+  shellfish: "Shellfish",
 };
 
 export const CATEGORY_DESCRIPTIONS: Record<ProductCategory, string> = {
@@ -12,6 +13,7 @@ export const CATEGORY_DESCRIPTIONS: Record<ProductCategory, string> = {
   fish: "Whole, gutted, and filleted fish from coastal and inland waters.",
   cephalopods: "Squid, cuttlefish, and octopus cleaned and frozen for texture and flavour.",
   "crab-lobster": "Frozen-alive crab and lobster processed to preserve sweetness and bite.",
+  shellfish: "Mussels, clams, and other bivalves cleaned and frozen from coastal farms.",
 };
 
 export const PROCESSING_LABELS: Record<ProcessingType, string> = {
@@ -37,4 +39,5 @@ export const CATEGORY_ORDER: ProductCategory[] = [
   "fish",
   "cephalopods",
   "crab-lobster",
+  "shellfish",
 ];

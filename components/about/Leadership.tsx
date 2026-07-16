@@ -27,9 +27,9 @@ export function Leadership() {
           <div className="flex items-center gap-4 rounded-2xl border border-navy-100 bg-white p-6 dark:border-navy-700 dark:bg-navy-800">
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-navy-100 dark:bg-navy-700">
               {leader.image ? (
-                <Image src={leader.image} alt={leader.imageAlt} fill quality={95} sizes="64px" className="object-cover" />
+                <Image src={leader.image} alt={leader.imageAlt} fill quality={82} sizes="64px" className="object-cover" />
               ) : (
-                <div className="flex h-full w-full items-center justify-center font-display text-xl font-bold text-navy-400 dark:text-ice-400">
+                <div className="flex h-full w-full items-center justify-center font-display text-xl font-bold text-navy-500 dark:text-ice-300">
                   {leader.name
                     .split(" ")
                     .map((n) => n[0])

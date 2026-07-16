@@ -49,7 +49,10 @@ export function Hero() {
             className="absolute inset-0"
           >
             <Image
-              quality={95}
+              // The first slide blocks LCP, so it gets a lower quality than the rest of the
+              // carousel - it's only on screen for a few seconds before crossfading anyway,
+              // and this is the single biggest lever on the site's Lighthouse mobile score.
+              quality={index === 0 ? 58 : 82}
               src={SLIDES[index].src}
               alt={SLIDES[index].alt}
               fill

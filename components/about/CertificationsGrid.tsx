@@ -14,11 +14,11 @@ export function CertificationsGrid() {
             <h3 className="mt-4 font-display text-lg font-bold text-navy-800 dark:text-ice-100">
               {cert.name}
             </h3>
-            <p className="text-xs text-navy-400 dark:text-ice-400">{cert.fullName}</p>
+            <p className="text-xs text-navy-500 dark:text-ice-300">{cert.fullName}</p>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-navy-500 dark:text-ice-300">
               {cert.description}
             </p>
-            <dl className="mt-4 space-y-1 text-xs text-navy-400 dark:text-ice-400">
+            <dl className="mt-4 space-y-1 text-xs text-navy-500 dark:text-ice-300">
               <div className="flex justify-between gap-2">
                 <dt>Issuer</dt>
                 <dd className="text-right">{cert.issuer}</dd>

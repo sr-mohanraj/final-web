@@ -8,11 +8,16 @@ import { CertificationsGrid } from "@/components/about/CertificationsGrid";
 import { FacilityMap } from "@/components/FacilityMap";
 import company from "@/data/company.json";
 
+const title = "About Us";
+const description =
+  "Learn about United Enterprises' story, milestones, certifications, and cold storage facility in Chennai, India.";
+
 export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "Learn about United Enterprises' story, milestones, certifications, and cold storage facility in Chennai, India.",
+  title,
+  description,
   alternates: { canonical: "/about" },
+  openGraph: { title: `${title} | United Enterprises`, description, type: "website" },
+  twitter: { card: "summary", title: `${title} | United Enterprises`, description },
 };
 
 const values = [
@@ -36,7 +41,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-navy-900 py-24 text-white sm:py-32">
         <div className="absolute inset-0 opacity-30">
           <Image
-            quality={95}
+            quality={82}
             src="/images/facility/cold-storage-04-corridor.jpg"
             alt=""
             fill
@@ -66,7 +71,7 @@ export default function AboutPage() {
           <Reveal className="lg:col-span-1">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-card lg:aspect-auto lg:h-full">
               <Image
-                quality={95}
+                quality={82}
                 src="/images/facility/fish-processing-table.jpg"
                 alt="A team member processing fresh fish on a stainless steel table at the plant"
                 fill
@@ -137,7 +142,7 @@ export default function AboutPage() {
             <div key={room.label} className="rounded-2xl border border-navy-100 bg-white p-5 text-center dark:border-navy-700 dark:bg-navy-800">
               <p className="font-display text-2xl font-bold text-teal-600 dark:text-seafoam-400">{room.value}</p>
               <p className="mt-1 text-sm font-medium text-navy-700 dark:text-ice-200">{room.label}</p>
-              <p className="text-xs text-navy-400 dark:text-ice-400">{room.range}</p>
+              <p className="text-xs text-navy-500 dark:text-ice-300">{room.range}</p>
             </div>
           ))}
         </div>
@@ -145,7 +150,7 @@ export default function AboutPage() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
-              quality={95}
+              quality={82}
               src="/images/facility/cold-storage-01.jpg"
               alt="Freezer room interior with blue and orange racking at the United Enterprises cold storage facility"
               fill
@@ -155,7 +160,7 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
-              quality={95}
+              quality={82}
               src="/images/facility/cold-storage-02-exit.jpg"
               alt="Cold storage room exit door with temperature control panel at the processing facility"
               fill

@@ -41,7 +41,7 @@ export function Timeline() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <p className="font-display text-4xl font-bold text-maroon-500">{timeline[active].year}</p>
+          <p className="font-display text-4xl font-bold text-maroon-500 dark:text-maroon-200">{timeline[active].year}</p>
           <h3 className="mt-3 text-xl font-bold text-navy-800 dark:text-ice-100">
             {timeline[active].title}
           </h3>

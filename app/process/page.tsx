@@ -7,11 +7,16 @@ import { ProcessIcon } from "@/components/ProcessIcon";
 import { ColdChainFlow } from "@/components/process/ColdChainFlow";
 import processes from "@/data/processes.json";
 
+const title = "Process & Quality";
+const description =
+  "How United Enterprises freezes, cold-chains, and quality-checks seafood - IQF, frozen-alive, spiral, and brine freezing, HACCP QA, and sustainable sourcing.";
+
 export const metadata: Metadata = {
-  title: "Process & Quality",
-  description:
-    "How United Enterprises freezes, cold-chains, and quality-checks seafood - IQF, frozen-alive, spiral, and brine freezing, HACCP QA, and sustainable sourcing.",
+  title,
+  description,
   alternates: { canonical: "/process" },
+  openGraph: { title: `${title} | United Enterprises`, description, type: "website" },
+  twitter: { card: "summary", title: `${title} | United Enterprises`, description },
 };
 
 const qaSteps = [
@@ -28,7 +33,7 @@ export default function ProcessPage() {
       <section className="relative overflow-hidden bg-navy-900 py-24 text-white sm:py-32">
         <div className="absolute inset-0">
           <Image
-            quality={95}
+            quality={82}
             src="/images/facility/cold-storage-04-corridor.jpg"
             alt=""
             fill
@@ -100,7 +105,7 @@ export default function ProcessPage() {
             <div className="grid grid-cols-2 gap-4">
               <div className="relative col-span-2 aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-card-hover">
                 <Image
-                  quality={95}
+                  quality={82}
                   src="/images/products/trout-fillet-fresh.webp"
                   alt="Freshly dressed whole fish arranged in an ice-filled cooler, ready for quality inspection"
                   fill
@@ -110,7 +115,7 @@ export default function ProcessPage() {
               </div>
               <div className="relative aspect-square w-full overflow-hidden rounded-2xl shadow-card">
                 <Image
-                  quality={95}
+                  quality={82}
                   src="/images/products/trout.jpg"
                   alt="Close-up of fresh fish scales and eyes checked for clarity during grading"
                   fill

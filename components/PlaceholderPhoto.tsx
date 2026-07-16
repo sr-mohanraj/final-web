@@ -8,6 +8,7 @@ const ICONS: Record<ProductCategory, typeof Fish> = {
   fish: Fish,
   cephalopods: Shell,
   "crab-lobster": Shell,
+  shellfish: Shell,
 };
 
 const GRADIENTS: Record<ProductCategory, string> = {
@@ -15,6 +16,7 @@ const GRADIENTS: Record<ProductCategory, string> = {
   fish: "from-teal-500 via-teal-600 to-navy-800",
   cephalopods: "from-navy-500 via-navy-600 to-navy-900",
   "crab-lobster": "from-maroon-500 via-navy-600 to-navy-800",
+  shellfish: "from-seafoam-400 via-teal-600 to-navy-800",
 };
 
 export function PlaceholderPhoto({

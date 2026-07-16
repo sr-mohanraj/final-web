@@ -12,7 +12,7 @@ export default function OfflinePage() {
   return (
     <div className="container-page flex min-h-[70vh] flex-col items-center justify-center py-20 text-center">
       <div className="relative mb-6 h-16 w-16">
-        <Image src="/images/brand/logomark-header.png" alt="" fill quality={95} className="object-contain opacity-60" />
+        <Image src="/images/brand/logomark-header.png" alt="" fill quality={82} className="object-contain opacity-60" />
       </div>
       <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-navy-50 text-navy-500 dark:bg-navy-800 dark:text-ice-300">
         <WifiOff className="h-7 w-7" aria-hidden />

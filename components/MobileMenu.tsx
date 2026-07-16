@@ -8,6 +8,7 @@ import { Facebook, Instagram, Linkedin, ShieldCheck, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/site";
 import { Logo } from "./Logo";
 import { Button } from "./ui/Button";
+import { ThemeToggle } from "./ThemeToggle";
 import company from "@/data/company.json";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -39,7 +40,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       {open && (
         <>
           <motion.div
-            className="fixed inset-0 z-40 bg-navy-900/50 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-40 bg-navy-900/50 backdrop-blur-sm lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -53,7 +54,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
-            className="fixed inset-y-0 right-0 z-50 flex h-full w-[86%] max-w-sm flex-col bg-bannerblue shadow-2xl outline-none md:hidden"
+            className="fixed inset-y-0 right-0 z-50 flex h-full w-[86%] max-w-sm flex-col bg-bannerblue shadow-2xl outline-none lg:hidden"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -61,14 +62,17 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           >
             <div className="flex items-center justify-between border-b border-white/15 px-5 py-4">
               <Logo compact inverted />
-              <button
-                type="button"
-                onClick={onClose}
-                className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/15"
-                aria-label="Close menu"
-              >
-                <X className="h-6 w-6" aria-hidden />
-              </button>
+              <div className="flex items-center gap-1">
+                <ThemeToggle inverted />
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/15"
+                  aria-label="Close menu"
+                >
+                  <X className="h-6 w-6" aria-hidden />
+                </button>
+              </div>
             </div>
 
             <nav className="flex-1 overflow-y-auto px-2 py-4" aria-label="Mobile">
@@ -80,7 +84,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                       <Link
                         href={link.href}
                         className={`focus-ring flex min-h-[52px] items-center rounded-xl px-4 text-lg font-medium transition-colors ${
-                          active ? "bg-white/15 text-white" : "text-white/80 hover:bg-white/10 hover:text-white"
+                          active ? "bg-maroon-500 text-white" : "text-white hover:bg-white/10"
                         }`}
                         aria-current={active ? "page" : undefined}
                       >
@@ -90,7 +94,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   );
                 })}
               </ul>
-              <p className="mt-6 flex items-center gap-1.5 px-4 text-xs font-medium uppercase tracking-wide text-white/60">
+              <p className="mt-6 flex items-center gap-1.5 px-4 text-xs font-medium uppercase tracking-wide text-white">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
                 HACCP &middot; BRCGS &middot; ISO 22000 Certified
               </p>
@@ -104,37 +108,37 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 href={`https://wa.me/${company.contact.whatsapp}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="focus-ring mt-3 flex min-h-[44px] items-center justify-center gap-2 text-sm font-medium text-white/90 hover:text-white"
+                className="focus-ring mt-3 flex min-h-[44px] items-center justify-center gap-2 text-sm font-medium text-white"
               >
                 WhatsApp: {company.contact.phone}
               </a>
-              <div className="mt-4 flex items-center justify-center gap-4 border-t border-white/15 pt-4">
+              <div className="mt-4 flex items-center justify-center gap-2 border-t border-white/15 pt-4">
                 <a
                   href={company.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring text-white/70 hover:text-white"
-                  aria-label="United Enterprises on LinkedIn (placeholder link)"
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+                  aria-label="United Enterprises on LinkedIn"
                 >
-                  <Linkedin className="h-4 w-4" aria-hidden />
+                  <Linkedin className="h-5 w-5" aria-hidden />
                 </a>
                 <a
                   href={company.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring text-white/70 hover:text-white"
-                  aria-label="United Enterprises on Facebook (placeholder link)"
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+                  aria-label="United Enterprises on Facebook"
                 >
-                  <Facebook className="h-4 w-4" aria-hidden />
+                  <Facebook className="h-5 w-5" aria-hidden />
                 </a>
                 <a
                   href={company.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="focus-ring text-white/70 hover:text-white"
-                  aria-label="United Enterprises on Instagram (placeholder link)"
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+                  aria-label="United Enterprises on Instagram"
                 >
-                  <Instagram className="h-4 w-4" aria-hidden />
+                  <Instagram className="h-5 w-5" aria-hidden />
                 </a>
               </div>
             </div>

@@ -66,7 +66,7 @@ export function CatalogClient({ products }: { products: Product[] }) {
       <div className="flex flex-col gap-4">
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-navy-400"
+            className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-navy-500"
             aria-hidden
           />
           <label htmlFor="catalog-search" className="sr-only">
@@ -78,7 +78,7 @@ export function CatalogClient({ products }: { products: Product[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by name or scientific name..."
-            className="focus-ring min-h-[48px] w-full rounded-full border border-navy-200 bg-white py-3 pl-12 pr-4 text-sm text-navy-800 placeholder:text-navy-400 dark:border-navy-700 dark:bg-navy-800 dark:text-ice-100"
+            className="focus-ring min-h-[48px] w-full rounded-full border border-navy-200 bg-white py-3 pl-12 pr-4 text-sm text-navy-800 placeholder:text-navy-500 dark:border-navy-700 dark:bg-navy-800 dark:text-ice-100"
           />
         </div>
 
@@ -158,7 +158,7 @@ export function CatalogClient({ products }: { products: Product[] }) {
           <button
             type="button"
             onClick={clearFilters}
-            className="focus-ring inline-flex w-fit items-center gap-1 text-xs font-medium text-navy-400 hover:text-maroon-500 dark:text-ice-400"
+            className="focus-ring inline-flex w-fit items-center gap-1 text-xs font-medium text-navy-500 hover:text-maroon-500 dark:text-ice-300"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
             Clear all filters
@@ -166,7 +166,7 @@ export function CatalogClient({ products }: { products: Product[] }) {
         )}
       </div>
 
-      <p className="mt-6 text-sm text-navy-400 dark:text-ice-400" aria-live="polite">
+      <p className="mt-6 text-sm text-navy-500 dark:text-ice-300" aria-live="polite">
         Showing {filtered.length} of {products.length} products
       </p>
 
@@ -179,7 +179,7 @@ export function CatalogClient({ products }: { products: Product[] }) {
       ) : (
         <div className="mt-16 flex flex-col items-center rounded-2xl border border-dashed border-navy-200 py-16 text-center dark:border-navy-700">
           <p className="text-lg font-semibold text-navy-700 dark:text-ice-200">No products match your filters</p>
-          <p className="mt-1 text-sm text-navy-400 dark:text-ice-400">Try clearing filters or searching a different term.</p>
+          <p className="mt-1 text-sm text-navy-500 dark:text-ice-300">Try clearing filters or searching a different term.</p>
           <button
             type="button"
             onClick={clearFilters}

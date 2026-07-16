@@ -15,7 +15,10 @@ export function Logo({
     <Link
       href="/"
       className={clsx("group flex items-center gap-3 focus-ring rounded-lg", className)}
-      aria-label="United Enterprises - Global Seafood Exports, home"
+      // The full wordmark + tagline render as visible text below when not compact, so a custom
+      // aria-label there would fail WCAG 2.5.3 (Label in Name) by not containing that text
+      // verbatim. Only compact mode (icon + "United Enterprises" only, tagline hidden) needs one.
+      aria-label={compact ? "United Enterprises - Global Seafood Exports, home" : undefined}
     >
       {/* Crest: concentric rings around the brand mark, evoking a quality/export seal */}
       <span
@@ -26,7 +29,7 @@ export function Logo({
       >
         <span className="relative block h-full w-full overflow-hidden rounded-full bg-white p-[3px] shadow-sm ring-1 ring-inset ring-maroon-500/40">
           <Image
-            quality={95}
+            quality={82}
             src="/images/brand/logomark-header.png"
             alt=""
             fill
@@ -50,7 +53,7 @@ export function Logo({
           <span
             className={clsx(
               "mt-1 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] sm:text-[10px]",
-              inverted ? "text-white/75" : "text-maroon-500 dark:text-seafoam-400"
+              inverted ? "text-white" : "text-maroon-500 dark:text-seafoam-400"
             )}
           >
             Global Seafood Exports

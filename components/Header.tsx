@@ -29,7 +29,7 @@ export function Header() {
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <div className="sticky top-0 z-30 w-full">
+      <header className="sticky top-0 z-30 w-full">
         <div
           className={clsx(
             "overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out",
@@ -38,7 +38,7 @@ export function Header() {
         >
           <TopBar />
         </div>
-        <header
+        <div
           className={clsx(
             "w-full bg-bannerblue transition-[padding,box-shadow] duration-300",
             scrolled ? "py-2 shadow-card-hover" : "py-3"
@@ -54,10 +54,7 @@ export function Header() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={clsx(
-                      "focus-ring group relative whitespace-nowrap px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors xl:px-3.5 xl:text-sm",
-                      active ? "text-white" : "text-white/75 hover:text-white"
-                    )}
+                    className="focus-ring group relative whitespace-nowrap px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide text-white xl:px-3.5 xl:text-sm"
                     aria-current={active ? "page" : undefined}
                   >
                     {link.label}
@@ -90,8 +87,8 @@ export function Header() {
               </button>
             </div>
           </div>
-        </header>
-      </div>
+        </div>
+      </header>
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
     </>
   );

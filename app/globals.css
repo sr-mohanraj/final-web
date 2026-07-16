@@ -49,7 +49,6 @@
 
   /* Ensure all interactive elements meet the 44x44px minimum touch target */
   button,
-  a.tap-target,
   input[type="checkbox"],
   input[type="radio"] {
     min-height: 44px;

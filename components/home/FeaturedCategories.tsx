@@ -29,8 +29,8 @@ const categories: {
   },
   {
     id: "crab-lobster",
-    image: null,
-    imageAlt: "",
+    image: "/images/products/mud-crab.jpg",
+    imageAlt: "Whole cooked mud crab on a plain background, shown for species reference",
   },
 ];
 
@@ -53,7 +53,7 @@ export function FeaturedCategories() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   {cat.image ? (
                     <Image
-                      quality={95}
+                      quality={82}
                       src={cat.image}
                       alt={cat.imageAlt}
                       fill
