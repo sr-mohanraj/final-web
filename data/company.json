@@ -1,0 +1,36 @@
+{
+  "name": "United Enterprises",
+  "legalName": "United Enterprises Pvt. Ltd.",
+  "tagline": "Trusted Cold Chain. Global Seafood Exports.",
+  "founded": 2018,
+  "description": "United Enterprises processes, freezes, and exports premium seafood from the coast of Tamil Nadu, India, backed by our own 200 MT cold storage and ante-room facility in Chennai.",
+  "stats": {
+    "yearsInBusiness": 7,
+    "processingCapacityMtPerDay": 15,
+    "coldStorageCapacityMt": 200,
+    "exportMarkets": 18
+  },
+  "contact": {
+    "email": "unitedenter2018@gmail.com",
+    "phone": "+91 98414 23929",
+    "phoneAlt": "+91 63824 02272",
+    "whatsapp": "919841423929",
+    "contactPerson": "Senthil Kumar",
+    "contactRole": "Export & Cold Chain Consultation"
+  },
+  "addresses": [
+    {
+      "label": "Cold Storage & Processing Facility",
+      "line1": "No. 38, Sundaram Pillai Nagar, 3rd Main Road",
+      "line2": "Tondiarpet, Chennai - 600081",
+      "country": "Tamil Nadu, India",
+      "mapQuery": "Sundaram Pillai Nagar, Tondiarpet, Chennai 600081"
+    }
+  ],
+  "social": {
+    "linkedin": "https://www.linkedin.com/company/united-enterprises",
+    "facebook": "https://www.facebook.com/unitedenterprises",
+    "instagram": "https://www.instagram.com/unitedenterprises"
+  },
+  "note": "PLACEHOLDER: figures and social links marked here should be verified/replaced by the client. Address, phone, and email are sourced from the company's existing cold-storage brochure and are real."
+}

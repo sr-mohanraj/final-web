@@ -1,0 +1,62 @@
+[
+  {
+    "id": "haccp",
+    "name": "HACCP",
+    "fullName": "Hazard Analysis and Critical Control Points",
+    "issuer": "PLACEHOLDER Certification Body",
+    "description": "Systematic preventive process control covering every stage from intake to dispatch, identifying and controlling food-safety hazards.",
+    "issued": "2019",
+    "validUntil": "PLACEHOLDER - replace with actual expiry",
+    "pdfUrl": "/documents/certifications/haccp-certificate-placeholder.pdf"
+  },
+  {
+    "id": "brc",
+    "name": "BRCGS Food Safety",
+    "fullName": "BRCGS Global Standard for Food Safety",
+    "issuer": "PLACEHOLDER Certification Body",
+    "description": "Globally recognised benchmark for food safety and quality, required by most European and UK retail buyers.",
+    "issued": "2021",
+    "validUntil": "PLACEHOLDER - replace with actual expiry",
+    "pdfUrl": "/documents/certifications/brc-certificate-placeholder.pdf"
+  },
+  {
+    "id": "iso22000",
+    "name": "ISO 22000",
+    "fullName": "ISO 22000:2018 Food Safety Management",
+    "issuer": "PLACEHOLDER Certification Body",
+    "description": "International standard for food safety management systems across the entire supply chain.",
+    "issued": "2020",
+    "validUntil": "PLACEHOLDER - replace with actual expiry",
+    "pdfUrl": "/documents/certifications/iso22000-certificate-placeholder.pdf"
+  },
+  {
+    "id": "eu-approval",
+    "name": "EU Approved Establishment",
+    "fullName": "European Union Health Certificate Approval",
+    "issuer": "PLACEHOLDER - Export Inspection Council",
+    "description": "Approval number permitting direct export of processed seafood into European Union member states.",
+    "issued": "2022",
+    "validUntil": "PLACEHOLDER - replace with actual approval number",
+    "pdfUrl": "/documents/certifications/eu-approval-placeholder.pdf"
+  },
+  {
+    "id": "us-fda",
+    "name": "US FDA Registered",
+    "fullName": "US FDA Food Facility Registration",
+    "issuer": "PLACEHOLDER - US FDA",
+    "description": "Registered food facility number enabling export of seafood products into the United States.",
+    "issued": "2022",
+    "validUntil": "PLACEHOLDER - replace with actual registration number",
+    "pdfUrl": "/documents/certifications/us-fda-placeholder.pdf"
+  },
+  {
+    "id": "halal",
+    "name": "Halal Certified",
+    "fullName": "Halal Certification for Seafood Processing",
+    "issuer": "PLACEHOLDER Certification Body",
+    "description": "Confirms processing and handling practices meet Halal requirements for Middle East and Southeast Asian markets.",
+    "issued": "2021",
+    "validUntil": "PLACEHOLDER - replace with actual expiry",
+    "pdfUrl": "/documents/certifications/halal-certificate-placeholder.pdf"
+  }
+]

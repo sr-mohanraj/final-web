@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-navy-100 dark:border-navy-700;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ice-200 text-navy-800 dark:bg-navy-900 dark:text-ice-200 antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    @apply bg-maroon-200 text-navy-900;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Ensure all interactive elements meet the 44x44px minimum touch target */
+  button,
+  a.tap-target,
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 44px;
+  }
+}
+
+@layer components {
+  .form-input {
+    @apply focus-ring min-h-[44px] w-full rounded-xl border border-navy-200 bg-white px-4 py-2.5 text-sm text-navy-800 placeholder:text-navy-400 dark:border-navy-600 dark:bg-navy-900 dark:text-ice-100;
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply mx-auto w-full max-w-8xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-maroon-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-navy-900;
+  }
+
+  /* Only apply hover treatments on devices that actually support hover (mouse/trackpad) */
+  @media (hover: hover) and (pointer: fine) {
+    .hover-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px -8px rgba(10, 37, 64, 0.18);
+    }
+  }
+
+  .skip-link {
+    @apply absolute left-4 top-[-100px] z-[100] rounded-md bg-maroon-500 px-4 py-3 text-white transition-all focus:top-4;
+  }
+}

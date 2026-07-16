@@ -1,0 +1,116 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { InstallBanner } from "@/components/InstallPrompt";
+import { SITE_URL } from "@/lib/site";
+import company from "@/data/company.json";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "United Enterprises | Seafood Processing & Frozen Fish Export",
+    template: "%s | United Enterprises",
+  },
+  description: company.description,
+  keywords: [
+    "seafood export",
+    "frozen fish export India",
+    "shrimp exporter",
+    "cold storage Chennai",
+    "IQF seafood processing",
+    "United Enterprises",
+  ],
+  authors: [{ name: "United Enterprises" }],
+  applicationName: "United Enterprises",
+  manifest: "/manifest.webmanifest",
+  openGraph: {
+    type: "website",
+    siteName: "United Enterprises",
+    title: "United Enterprises | Seafood Processing & Frozen Fish Export",
+    description: company.description,
+    url: SITE_URL,
+    locale: "en_US",
+    images: [{ url: "/images/brand/logomark-square.png", width: 1024, height: 1024, alt: "United Enterprises logo" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "United Enterprises | Seafood Processing & Frozen Fish Export",
+    description: company.description,
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "United Enterprises",
+  },
+  formatDetection: {
+    telephone: true,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6FAFA" },
+    { media: "(prefers-color-scheme: dark)", color: "#031A2C" },
+  ],
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  legalName: company.legalName,
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/brand/logomark-square.png`,
+  description: company.description,
+  foundingDate: String(company.founded),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: company.addresses[0].line1,
+    addressLocality: "Chennai",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: company.contact.phone,
+      email: company.contact.email,
+      areaServed: "Worldwide",
+    },
+  ],
+  sameAs: [company.social.linkedin, company.social.facebook, company.social.instagram],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body className="flex min-h-screen flex-col font-sans">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <ThemeProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <WhatsAppButton />
+          <InstallBanner />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

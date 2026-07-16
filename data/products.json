@@ -1,0 +1,356 @@
+[
+  {
+    "id": "whiteleg-shrimp",
+    "name": "Whiteleg Shrimp (Vannamei)",
+    "scientificName": "Litopenaeus vannamei",
+    "category": "shrimp-prawns",
+    "processingTypes": [
+      "headless",
+      "peeled-deveined",
+      "iqf"
+    ],
+    "sizes": [
+      "16/20",
+      "21/25",
+      "26/30",
+      "31/40",
+      "41/50",
+      "51/60"
+    ],
+    "packing": "1.8kg / 2kg blocks or 1kg IQF pouches, 10kg master carton",
+    "shelfLife": "24 months at -18°C or below",
+    "certifications": [
+      "haccp",
+      "brc"
+    ],
+    "image": "/images/products/whiteleg-shrimp.jpg",
+    "imageAlt": "Three whole raw whiteleg (vannamei) shrimp on a plain background",
+    "description": "Farm-raised whiteleg shrimp sourced from certified ponds along the Tamil Nadu coast, iced within hours of harvest to lock in freshness before processing.",
+    "featured": true
+  },
+  {
+    "id": "black-tiger-shrimp",
+    "name": "Black Tiger Shrimp",
+    "scientificName": "Penaeus monodon",
+    "category": "shrimp-prawns",
+    "processingTypes": [
+      "whole-round",
+      "headless",
+      "butterfly",
+      "iqf"
+    ],
+    "sizes": [
+      "8/12",
+      "13/15",
+      "16/20",
+      "21/25",
+      "26/30"
+    ],
+    "packing": "1.8kg blocks or 1kg IQF pouches, 10kg master carton",
+    "shelfLife": "24 months at -18°C or below",
+    "certifications": [
+      "haccp",
+      "brc"
+    ],
+    "image": "/images/products/black-tiger-shrimp.jpg",
+    "imageAlt": "Whole raw black tiger shrimp on a plain background",
+    "description": "Large-count black tiger shrimp prized for size and colour retention after cooking, hand-graded before block or IQF freezing.",
+    "featured": true
+  },
+  {
+    "id": "silver-pomfret",
+    "name": "Silver Pomfret",
+    "scientificName": "Pampus argenteus",
+    "category": "fish",
+    "processingTypes": [
+      "whole-round",
+      "gutted-scaled",
+      "block-frozen"
+    ],
+    "sizes": [
+      "300-500g",
+      "500-800g",
+      "800g-1.2kg"
+    ],
+    "packing": "20kg waxed cartons or 1kg retail trays",
+    "shelfLife": "18 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": null,
+    "imageAlt": "",
+    "description": "A premium whitefish popular across Middle Eastern and Southeast Asian markets, sorted by weight and frozen within the day of landing.",
+    "featured": false
+  },
+  {
+    "id": "red-snapper",
+    "name": "Red Snapper",
+    "scientificName": "Lutjanus spp.",
+    "category": "fish",
+    "processingTypes": [
+      "whole-round",
+      "gutted-scaled",
+      "iqf"
+    ],
+    "sizes": [
+      "300-500g",
+      "500-1kg",
+      "1-2kg"
+    ],
+    "packing": "20kg waxed cartons, ice-glazed",
+    "shelfLife": "18 months at -18°C or below",
+    "certifications": [
+      "haccp",
+      "brc"
+    ],
+    "image": "/images/products/red-snapper.webp",
+    "imageAlt": "Whole red snapper fish on a plain background",
+    "description": "Bright, firm-fleshed red snapper landed daily and iced at the harbour before same-day transfer to our IQF line.",
+    "featured": true
+  },
+  {
+    "id": "seer-fish",
+    "name": "Seer Fish (King Mackerel)",
+    "scientificName": "Scomberomorus commerson",
+    "category": "fish",
+    "processingTypes": [
+      "whole-round",
+      "steaks",
+      "block-frozen"
+    ],
+    "sizes": [
+      "1-2kg",
+      "2-4kg",
+      "4kg+"
+    ],
+    "packing": "20kg waxed cartons or vacuum-packed steaks",
+    "shelfLife": "18 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": "/images/products/seer-fish-crate.jpg",
+    "imageAlt": "Seer fish (king mackerel) stacked in a crate aboard a fishing boat",
+    "description": "Also known as Vanjaram, a high-value fish typically cut into steaks or frozen whole for the export and premium retail trade.",
+    "featured": false
+  },
+  {
+    "id": "catla",
+    "name": "Catla",
+    "scientificName": "Catla catla",
+    "category": "fish",
+    "processingTypes": [
+      "whole-round",
+      "gutted-scaled",
+      "block-frozen"
+    ],
+    "sizes": [
+      "500g-1kg",
+      "1-2kg",
+      "2kg+"
+    ],
+    "packing": "20kg waxed cartons",
+    "shelfLife": "12 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": "/images/products/catla.jpg",
+    "imageAlt": "Freshly caught catla fish in a harvest crate",
+    "description": "A freshwater carp widely consumed across South Asia, sourced from inland farms and frozen for domestic and regional export.",
+    "featured": false
+  },
+  {
+    "id": "rohu",
+    "name": "Rohu",
+    "scientificName": "Labeo rohita",
+    "category": "fish",
+    "processingTypes": [
+      "whole-round",
+      "gutted-scaled"
+    ],
+    "sizes": [
+      "500g-1kg",
+      "1-2kg"
+    ],
+    "packing": "20kg waxed cartons",
+    "shelfLife": "12 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": "/images/products/rohu-carp.jpg",
+    "imageAlt": "Two whole rohu fish in a blue plastic harvest crate",
+    "description": "A staple freshwater fish across the subcontinent, processed whole or gutted-and-scaled to buyer specification.",
+    "featured": false
+  },
+  {
+    "id": "indian-mackerel",
+    "name": "Indian Mackerel",
+    "scientificName": "Rastrelliger kanagurta",
+    "category": "fish",
+    "processingTypes": [
+      "whole-round",
+      "block-frozen"
+    ],
+    "sizes": [
+      "80-120g",
+      "120-180g",
+      "180g+"
+    ],
+    "packing": "20kg waxed cartons",
+    "shelfLife": "12 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": "/images/products/indian-mackerel.jpg",
+    "imageAlt": "Whole Indian mackerel fish on a plain background",
+    "description": "A high-volume, affordable pelagic species landed in large quantities along the Tamil Nadu coast during peak season.",
+    "featured": false
+  },
+  {
+    "id": "yellowfin-tuna",
+    "name": "Yellowfin Tuna",
+    "scientificName": "Thunnus albacares",
+    "category": "fish",
+    "processingTypes": [
+      "whole-round",
+      "steaks",
+      "block-frozen"
+    ],
+    "sizes": [
+      "10-20kg",
+      "20-40kg",
+      "40kg+ (loins cut to order)"
+    ],
+    "packing": "Ice-glazed whole or vacuum-packed loins/steaks",
+    "shelfLife": "18 months at -40°C (deep-frozen)",
+    "certifications": [
+      "haccp",
+      "brc"
+    ],
+    "image": "/images/products/yellowfin-tuna.jpg",
+    "imageAlt": "Whole yellowfin tuna on a plain background",
+    "description": "Deep-sea caught yellowfin tuna, deep-frozen for sashimi-grade and canning-grade export markets.",
+    "featured": false
+  },
+  {
+    "id": "indian-squid",
+    "name": "Indian Squid",
+    "scientificName": "Uroteuthis duvaucelii",
+    "category": "cephalopods",
+    "processingTypes": [
+      "whole-round",
+      "cleaned",
+      "rings",
+      "iqf"
+    ],
+    "sizes": [
+      "U/5",
+      "5/10",
+      "10/20",
+      "20/40 per kg"
+    ],
+    "packing": "1kg IQF pouches, 10kg master carton",
+    "shelfLife": "18 months at -18°C or below",
+    "certifications": [
+      "haccp",
+      "brc"
+    ],
+    "image": null,
+    "imageAlt": "",
+    "description": "Tender, sweet-fleshed squid cleaned and graded whole, in rings, or as tubes and tentacles to buyer specification.",
+    "featured": false
+  },
+  {
+    "id": "cuttlefish",
+    "name": "Cuttlefish",
+    "scientificName": "Sepia spp.",
+    "category": "cephalopods",
+    "processingTypes": [
+      "whole-cleaned",
+      "block-frozen"
+    ],
+    "sizes": [
+      "U/5",
+      "5/10",
+      "10/20 per kg"
+    ],
+    "packing": "10kg block-frozen master carton",
+    "shelfLife": "18 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": "/images/products/cuttlefish.webp",
+    "imageAlt": "Illustration of a whole cuttlefish showing its mantle and tentacles",
+    "featured": false
+  },
+  {
+    "id": "octopus",
+    "name": "Octopus",
+    "scientificName": "Octopus vulgaris",
+    "category": "cephalopods",
+    "processingTypes": [
+      "whole-cleaned",
+      "tenderized",
+      "iqf"
+    ],
+    "sizes": [
+      "500g-1kg",
+      "1-2kg",
+      "2kg+"
+    ],
+    "packing": "10kg master carton, ice-glazed",
+    "shelfLife": "18 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": "/images/products/octopus.jpg",
+    "imageAlt": "Whole octopus with curled tentacles on a plain background",
+    "featured": false
+  },
+  {
+    "id": "mud-crab",
+    "name": "Mud Crab",
+    "scientificName": "Scylla serrata",
+    "category": "crab-lobster",
+    "processingTypes": [
+      "whole-live-frozen",
+      "clusters"
+    ],
+    "sizes": [
+      "250-400g",
+      "400-600g",
+      "600g+"
+    ],
+    "packing": "Individually wrapped, 10kg master carton",
+    "shelfLife": "12 months at -18°C or below",
+    "certifications": [
+      "haccp"
+    ],
+    "image": "/images/products/mud-crab.jpg",
+    "imageAlt": "Whole cooked mud crab on a plain background, shown for species reference",
+    "featured": false
+  },
+  {
+    "id": "spiny-lobster",
+    "name": "Spiny Lobster",
+    "scientificName": "Panulirus spp.",
+    "category": "crab-lobster",
+    "processingTypes": [
+      "whole-round",
+      "tails-iqf"
+    ],
+    "sizes": [
+      "150-250g",
+      "250-400g",
+      "400g+"
+    ],
+    "packing": "Individually wrapped tails, 5kg master carton",
+    "shelfLife": "18 months at -18°C or below",
+    "certifications": [
+      "haccp",
+      "brc"
+    ],
+    "image": "/images/products/spiny-lobster.jpg",
+    "imageAlt": "Whole cooked spiny lobster on a plain background, shown for species reference",
+    "featured": true
+  }
+]

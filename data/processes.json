@@ -1,0 +1,30 @@
+[
+  {
+    "id": "iqf",
+    "name": "IQF (Individually Quick Frozen)",
+    "icon": "snowflake",
+    "shortDescription": "Each piece frozen separately on a continuous belt for free-flowing product and minimal ice glaze.",
+    "details": "Product moves through a cryogenic or blast tunnel at -35°C or below, freezing every individual piece within minutes. This prevents pieces from clumping, preserves cell structure, and gives buyers the flexibility to portion exactly what they need."
+  },
+  {
+    "id": "frozen-alive",
+    "name": "Frozen-Alive Processing",
+    "icon": "activity",
+    "shortDescription": "Live crab and shellfish flash frozen at peak freshness to preserve texture and sweetness.",
+    "details": "Live-caught crab and select shellfish are processed and frozen within a tightly controlled window after harvest, locking in the texture and flavour that live product commands at a premium."
+  },
+  {
+    "id": "spiral-freezing",
+    "name": "Spiral Freezing",
+    "icon": "loader",
+    "shortDescription": "A rotating spiral belt freezes higher volumes of fish and shrimp with even, gentle handling.",
+    "details": "Product travels up a multi-tier spiral conveyor through a freezing chamber, giving a longer dwell time in cold air with a smaller factory footprint - ideal for higher-throughput whole fish and shrimp runs."
+  },
+  {
+    "id": "brine-freezing",
+    "name": "Brine Freezing",
+    "icon": "waves",
+    "shortDescription": "Sub-zero brine immersion for rapid whole-fish freezing, common for tuna and larger pelagics.",
+    "details": "Whole fish are immersed in chilled brine solution well below 0°C, freezing large-bodied fish rapidly and evenly from the outside in - the standard method for tuna and other large pelagic species."
+  }
+]
