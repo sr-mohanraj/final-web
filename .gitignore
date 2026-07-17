@@ -23,3 +23,6 @@ public/workbox-*.js.map
 /images for website/
 /mackerel image.jpg
 /united enterprises website
+
+# Local Playwright verification screenshots (not site content)
+/shots2/

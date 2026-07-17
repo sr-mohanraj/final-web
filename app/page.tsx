@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { TrustBar } from "@/components/home/TrustBar";
 import { WhyUs } from "@/components/home/WhyUs";
-import { FeaturedCategories } from "@/components/home/FeaturedCategories";
+import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { ProcessSnapshot } from "@/components/home/ProcessSnapshot";
 import { GlobalMarkets } from "@/components/home/GlobalMarkets";
 import { Sustainability } from "@/components/home/Sustainability";
@@ -22,7 +22,7 @@ export default function HomePage() {
       <Hero />
       <TrustBar />
       <WhyUs />
-      <FeaturedCategories />
+      <ProductShowcase />
       <ProcessSnapshot />
       <GlobalMarkets />
       <Sustainability />

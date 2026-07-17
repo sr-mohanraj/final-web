@@ -18,30 +18,54 @@ export function Header() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
+    let ticking = false;
+    // Hysteresis (collapse past 32px, only re-expand back below 8px) stops the
+    // transition from retriggering mid-flight when scroll position hovers near
+    // a single threshold - that retriggering is what reads as "lag" between the
+    // two bars, since each retrigger restarts the 300ms animation from wherever
+    // it currently was.
+    const evaluate = () => {
+      setScrolled((prev) => (prev ? window.scrollY > 8 : window.scrollY > 32));
+      ticking = false;
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(evaluate);
+    };
+    evaluate();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const isHome = pathname === "/";
+  // The homepage's hero has its own full-bleed photo for the nav to sit over while at the
+  // very top of the page; every other page has plain content up there with no image behind
+  // it, so only the homepage gets the transparent/floating treatment - elsewhere this would
+  // just be invisible white-on-white text.
+  const transparentOverHero = isHome && !scrolled;
 
   return (
     <>
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
-      <header className="sticky top-0 z-30 w-full">
+      <header className={clsx(transparentOverHero ? "fixed" : "sticky", "top-0 z-30 w-full")}>
+        {!isHome && (
+          <div
+            className={clsx(
+              "overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out",
+              scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
+            )}
+          >
+            <TopBar />
+          </div>
+        )}
         <div
           className={clsx(
-            "overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out",
-            scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
-          )}
-        >
-          <TopBar />
-        </div>
-        <div
-          className={clsx(
-            "w-full bg-bannerblue transition-[padding,box-shadow] duration-300",
-            scrolled ? "py-2 shadow-card-hover" : "py-3"
+            "w-full transition-[padding,box-shadow,background-color] duration-300 ease-in-out",
+            transparentOverHero ? "bg-transparent py-4" : "bg-bannerblue",
+            !transparentOverHero && (scrolled ? "py-2 shadow-card-hover" : "py-3")
           )}
         >
           <div className="container-page flex items-center justify-between gap-4">

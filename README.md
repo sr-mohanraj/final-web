@@ -65,9 +65,39 @@ sitemap are generated automatically from `products.json`.
 - The company logo mark (`unnamed (1).png`) was cleaned up (background removed, cropped to
   the icon) and used to generate every PWA icon size — see `public/images/brand/` and
   `public/icons/`.
-- Silver Pomfret and Indian Squid don't have real photography yet, so their cards render a
-  labeled "Photo coming soon" placeholder instead of a mismatched stock photo. Add a real
-  image path in `products.json` (`image` + `imageAlt`) once photography is available.
+- Indian Squid doesn't have real photography yet, so its card renders a labeled "Photo coming
+  soon" placeholder instead of a mismatched stock photo. Add a real image path in
+  `products.json` (`image` + `imageAlt`) once photography is available.
+- Silver Pomfret (`public/images/products/silver-pomfret.jpg`) uses a properly-licensed
+  **Creative Commons photo, not client-supplied or paid stock** — sourced from Wikimedia
+  Commons on 2026-07-17 after the client's own source folder and paid-stock candidates were
+  checked and ruled out (wrong species, too low-res, or the same unlicensed-preview problem
+  described below). License: **CC BY-SA 4.0**, photographer **Nithin bolar k**, original at
+  <https://commons.wikimedia.org/wiki/File:White_Pomfret.JPG>. CC BY-SA requires visible
+  attribution and a link to the license wherever the image is used — this README note satisfies
+  that for the source repo, but **the live public site should also credit it somewhere
+  (e.g. a small caption or a site-wide photo credits section)** before launch. Replace with the
+  client's own photography when available, at which point this attribution requirement goes
+  away entirely.
+- Seer Fish / King Mackerel (`public/images/products/seer-fish-basin.jpg`) was swapped to
+  another **Creative Commons photo** on 2026-07-17 at the client's request — the client's
+  source folder had no usable king mackerel photo (the one visual match there was a
+  313×161px, no-EXIF web thumbnail, the same unverified-origin pattern flagged elsewhere in
+  this file). License: **CC BY-SA 4.0**, via Wikimedia Commons, "A catch of Narrow-banded
+  Spanish Mackerel" <https://commons.wikimedia.org/wiki/File:A_catch_of_Narrow-banded_Spanish_Mackerel.jpg>.
+  Same attribution requirement and same before-launch action item as the Silver Pomfret photo
+  above. The original `seer-fish-crate.jpg` (client-supplied) is left on disk, unreferenced, in
+  case you'd rather revert to it.
+- The Hero carousel's cold-storage racking slide (`public/images/facility/cold-storage-01.jpg`)
+  was dropped on 2026-07-18 at the client's request (it read as an empty warehouse, not
+  "seafood"). Still used on the About page, where it correctly illustrates the facility itself —
+  only the Hero occurrence was removed. Its replacement, `public/images/processing/
+  seafood-processing-01-conveyor-sorting.jpg`, is an **Unsplash License photo** — free for
+  commercial use, no attribution legally required — by photographer Bernd Dittrich,
+  cropped from <https://unsplash.com/photos/jOxcNppTO1w> (fish landing/sorting line, Sagres,
+  Portugal). Not a United Enterprises facility photo; swap for real processing-floor photography
+  if/when the client has it. See "Stock photo licensing" below for why the client's own
+  "seafood processing image 1-5.jpg" files couldn't be used instead.
 - Indian Mackerel, Yellowfin Tuna, Cuttlefish, Octopus, Mud Crab, and Spiny Lobster now use
   species-reference photos supplied by the client (`public/images/products/`). These are
   clean, isolated product/species shots rather than the client's own harvest photography —
@@ -89,6 +119,24 @@ site. They have been removed:
 - `shrimp-qc-line.webp` (used in the Hero carousel and the Process page banner) was replaced
   with existing genuine, watermark-free photos of the client's own harvest and cold storage
   facility.
+
+**2026-07-18 update:** the client's Desktop source folder (`united enterprises website/images
+for website/`) turned out to contain a second batch of unlicensed stock, this time from
+Getty Images/iStock rather than Dreamstime — confirmed the same way, by scanning each file's
+raw bytes for embedded XMP rights metadata rather than trusting the filename. `seafood
+processing image 1.jpg` through `5.jpg` (note: file 2 is misspelled `procesiing`), `cuttle fish
+image.webp`, `indian squid.jpg`, and `king mackerel image.jpg` all carry `photoshop:Credit="Getty
+Images"`, a real `GettyImagesGIFT:AssetID`, and an `xmpRights:WebStatement` linking to
+istockphoto.com's license-purchase page — i.e. these are free preview/comp downloads (612×408,
+iStock's standard non-watermarked preview size), not licensed images. None of them were used.
+The genuine (non-stock) photos in that same folder — five `WhatsApp Image ...jpg` files — are
+authentic client photos (confirmed via the matching cold-storage tri-fold brochure elsewhere in
+the folder) but show empty cold-storage corridors/doors, not seafood or processing activity, so
+they didn't fit the Hero's "seafood processing" brief either. The Hero's new processing photo
+was sourced from Unsplash instead (see "Images & branding" above). If the client can find the
+*originals* of the Getty-tagged photos (e.g. from whoever they were licensed through, at full
+resolution) or has any other real photos of their processing floor in use, either would be a
+better long-term replacement than the current Unsplash photo.
 
 ### Hero video considered and rejected (2026-07-17)
 
@@ -197,8 +245,15 @@ or a real deployment) — `next dev` intentionally disables PWA features for fas
 
 ## Known placeholders to replace before launch
 
-- Silver Pomfret and Indian Squid product photos (currently a generic placeholder graphic —
-  see "Images & branding" above).
+- Indian Squid product photo (currently a generic placeholder graphic — see "Images & branding"
+  above).
+- Silver Pomfret and Seer Fish / King Mackerel both use properly-licensed CC BY-SA photos, not
+  client photography — need an on-site credit before launch (see "Images & branding" above),
+  and ideally replacement with the client's own photography whenever that becomes available.
+- The Hero's seafood-processing photo (Unsplash, no credit legally required) is a Portuguese
+  fish-landing facility, not United Enterprises' own — replace with real processing-floor
+  photography if the client can get it, since none of the client's own Desktop photos of
+  processing activity turned out to be usable (see "Stock photo licensing" above).
 - Mud crab and spiny lobster photos show the cooked/red presentation rather than the raw
   export product; the cuttlefish photo is an illustration, not a photograph.
 - The About page leadership bio for Mohan Raj (Founder & Managing Director) is still

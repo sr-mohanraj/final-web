@@ -16,12 +16,12 @@ const SLIDES = [
     alt: "Crates of freshly harvested shrimp ready for transport to the processing plant",
   },
   {
-    src: "/images/facility/cold-storage-01.jpg",
-    alt: "Racking inside our cold storage facility",
-  },
-  {
     src: "/images/harvest/shrimp-harvest-03-inspection.jpg",
     alt: "A worker inspecting freshly harvested shrimp against the aquaculture pond backdrop",
+  },
+  {
+    src: "/images/processing/seafood-processing-01-conveyor-sorting.jpg",
+    alt: "Workers sorting freshly landed fish into crates along a processing line conveyor",
   },
 ];
 
@@ -64,6 +64,10 @@ export function Hero() {
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/70 to-navy-900/30" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-900/60 via-transparent to-navy-900/40" />
+        {/* Dedicated top-anchored darkening so the transparent nav's white text/logo stay
+            legible over the photo regardless of how bright that specific slide is up there -
+            independent of the two gradients above, which are tuned for the headline lower down. */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-900/75 to-transparent" />
       </div>
 
       <div className="container-page relative z-10 pb-20 pt-40 sm:pb-28">
