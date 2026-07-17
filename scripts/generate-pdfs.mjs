@@ -10,18 +10,26 @@ async function loadJson(path) {
   return JSON.parse(await readFile(path, "utf-8"));
 }
 
-function drawHeader(page, font, boldFont, title) {
+function drawHeader(page, font, boldFont, title, logo) {
   const { width, height } = page.getSize();
   page.drawRectangle({ x: 0, y: height - 90, width, height: 90, color: NAVY });
+
+  const logoHeight = 34;
+  const logoWidth = logo ? (logo.width / logo.height) * logoHeight : 0;
+  const textX = logo ? 50 + logoWidth + 12 : 50;
+  if (logo) {
+    page.drawImage(logo, { x: 50, y: height - 62, width: logoWidth, height: logoHeight });
+  }
+
   page.drawText("UNITED ENTERPRISES", {
-    x: 50,
+    x: textX,
     y: height - 45,
     size: 20,
     font: boldFont,
     color: rgb(1, 1, 1),
   });
   page.drawText("Seafood Processing & Export - Chennai, India", {
-    x: 50,
+    x: textX,
     y: height - 65,
     size: 10,
     font,
@@ -34,6 +42,11 @@ function drawHeader(page, font, boldFont, title) {
     font: boldFont,
     color: NAVY,
   });
+}
+
+async function embedLogo(doc) {
+  const bytes = await readFile("public/images/brand/logomark-header.png");
+  return doc.embedPng(bytes);
 }
 
 function drawFooter(page, font, pageNum, totalPages) {
@@ -60,6 +73,7 @@ async function generateCatalog() {
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const boldFont = await doc.embedFont(StandardFonts.HelveticaBold);
   const italicFont = await doc.embedFont(StandardFonts.HelveticaOblique);
+  const logo = await embedLogo(doc);
 
   const perPage = 5;
   const totalPages = Math.ceil(products.length / perPage) + 1;
@@ -69,6 +83,9 @@ async function generateCatalog() {
   const { width, height } = cover.getSize();
   cover.drawRectangle({ x: 0, y: 0, width, height, color: NAVY });
   cover.drawRectangle({ x: 0, y: height / 2 - 2, width, height: 4, color: MAROON });
+  const coverLogoHeight = 64;
+  const coverLogoWidth = (logo.width / logo.height) * coverLogoHeight;
+  cover.drawImage(logo, { x: 50, y: height / 2 + 90, width: coverLogoWidth, height: coverLogoHeight });
   cover.drawText("PRODUCT CATALOG", {
     x: 50,
     y: height / 2 + 60,
@@ -83,7 +100,7 @@ async function generateCatalog() {
     font,
     color: rgb(0.75, 0.9, 0.9),
   });
-  cover.drawText("Shrimp & Prawns  -  Fish  -  Cephalopods  -  Crab & Lobster  -  Shellfish", {
+  cover.drawText("Shrimp & Prawns  -  Fish  -  Cephalopods  -  Crab & Lobster", {
     x: 50,
     y: height / 2 - 5,
     size: 11,
@@ -101,7 +118,7 @@ async function generateCatalog() {
   let pageNum = 2;
   for (let i = 0; i < products.length; i += perPage) {
     const page = doc.addPage([595.28, 841.89]);
-    drawHeader(page, font, boldFont, "Product Listing");
+    drawHeader(page, font, boldFont, "Product Listing", logo);
     let y = page.getSize().height - 160;
     const chunk = products.slice(i, i + perPage);
     for (const p of chunk) {
@@ -145,6 +162,7 @@ async function generateCertificates() {
     doc.setTitle(`${cert.name} Certificate (Placeholder)`);
     const font = await doc.embedFont(StandardFonts.Helvetica);
     const boldFont = await doc.embedFont(StandardFonts.HelveticaBold);
+    const logo = await embedLogo(doc);
 
     const page = doc.addPage([595.28, 841.89]);
     const { width, height } = page.getSize();
@@ -158,7 +176,7 @@ async function generateCertificates() {
       borderWidth: 2,
     });
 
-    drawHeader(page, font, boldFont, "Certificate of Compliance (Placeholder)");
+    drawHeader(page, font, boldFont, "Certificate of Compliance (Placeholder)", logo);
 
     let y = height - 200;
     page.drawText(cert.fullName, { x: 50, y, size: 18, font: boldFont, color: NAVY });
