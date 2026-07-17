@@ -88,7 +88,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
       </Link>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-card-hover">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl bg-navy-50 shadow-card-hover dark:bg-navy-900">
           {product.image ? (
             <Image
               quality={82}
@@ -97,7 +97,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
               fill
               priority
               sizes="(min-width: 1024px) 45vw, 90vw"
-              className="object-cover"
+              className="object-contain"
             />
           ) : (
             <PlaceholderPhoto category={product.category} className="h-full w-full" />

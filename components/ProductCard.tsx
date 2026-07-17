@@ -18,7 +18,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
               fill
               priority={priority}
               sizes="(min-width: 1280px) 22vw, (min-width: 768px) 30vw, 90vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-contain transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <PlaceholderPhoto category={product.category} className="h-full w-full" />

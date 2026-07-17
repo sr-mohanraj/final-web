@@ -77,8 +77,8 @@
     "certifications": [
       "haccp"
     ],
-    "image": null,
-    "imageAlt": "",
+    "image": "/images/products/silver-pomfret.jpg",
+    "imageAlt": "Whole silver pomfret fish, showing its characteristic oval body and long trailing fin filaments, on a plain background",
     "description": "A premium whitefish popular across Middle Eastern and Southeast Asian markets, sorted by weight and frozen within the day of landing.",
     "featured": false
   },
@@ -128,8 +128,8 @@
     "certifications": [
       "haccp"
     ],
-    "image": "/images/products/seer-fish-crate.jpg",
-    "imageAlt": "Seer fish (king mackerel) stacked in a crate aboard a fishing boat",
+    "image": "/images/products/seer-fish-basin.jpg",
+    "imageAlt": "Four whole seer fish (king mackerel), showing their distinctive dark wavy stripes, in a metal basin",
     "description": "Also known as Vanjaram, a high-value fish typically cut into steaks or frozen whole for the export and premium retail trade.",
     "featured": false
   },
@@ -229,7 +229,7 @@
     "image": "/images/products/yellowfin-tuna.jpg",
     "imageAlt": "Whole yellowfin tuna on a plain background",
     "description": "Deep-sea caught yellowfin tuna, deep-frozen for sashimi-grade and canning-grade export markets.",
-    "featured": false
+    "featured": true
   },
   {
     "id": "indian-squid",
@@ -306,7 +306,7 @@
     "image": "/images/products/octopus.jpg",
     "imageAlt": "Whole octopus with curled tentacles on a plain background",
     "description": "Whole octopus, cleaned and tenderized for consistent bite, IQF or ice-glazed to buyer specification for grill and salad applications.",
-    "featured": false
+    "featured": true
   },
   {
     "id": "mud-crab",
@@ -356,30 +356,5 @@
     "imageAlt": "Whole cooked spiny lobster on a plain background, shown for species reference",
     "description": "Spiny lobster, sold whole or as individually wrapped tails, frozen to preserve texture for the premium foodservice trade.",
     "featured": true
-  },
-  {
-    "id": "green-mussel",
-    "name": "Green Mussel",
-    "scientificName": "Perna viridis",
-    "category": "shellfish",
-    "processingTypes": [
-      "whole-cleaned",
-      "iqf",
-      "block-frozen"
-    ],
-    "sizes": [
-      "40-60 count/kg",
-      "60-80 count/kg",
-      "80-100 count/kg"
-    ],
-    "packing": "1kg IQF pouches or 10kg block-frozen master carton",
-    "shelfLife": "12 months at -18°C or below",
-    "certifications": [
-      "haccp"
-    ],
-    "image": null,
-    "imageAlt": "",
-    "description": "Rope-cultured green mussels from backwater farms, cleaned and frozen whole or shucked to buyer specification.",
-    "featured": false
   }
 ]

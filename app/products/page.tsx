@@ -8,7 +8,7 @@ import type { Product } from "@/lib/types";
 
 const title = "Product Catalog";
 const description =
-  "Browse United Enterprises' full seafood export catalog - shrimp, prawns, fish, cephalopods, crab, lobster, and shellfish, filterable by processing type.";
+  "Browse United Enterprises' full seafood export catalog - shrimp, prawns, fish, cephalopods, crab, and lobster, filterable by processing type.";
 
 export const metadata: Metadata = {
   title,
