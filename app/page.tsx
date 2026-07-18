@@ -6,7 +6,6 @@ import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { ProcessSnapshot } from "@/components/home/ProcessSnapshot";
 import { GlobalMarkets } from "@/components/home/GlobalMarkets";
 import { Sustainability } from "@/components/home/Sustainability";
-import { Testimonials } from "@/components/home/Testimonials";
 import { Newsletter } from "@/components/home/Newsletter";
 
 export const metadata: Metadata = {
@@ -26,7 +25,6 @@ export default function HomePage() {
       <ProcessSnapshot />
       <GlobalMarkets />
       <Sustainability />
-      <Testimonials />
       <Newsletter />
     </>
   );

@@ -34,7 +34,7 @@ export default function ProcessPage() {
         <div className="absolute inset-0">
           <Image
             quality={82}
-            src="/images/facility/cold-storage-04-corridor.jpg"
+            src="/images/facility/cold-storage-05-packing-line.jpg"
             alt=""
             fill
             sizes="100vw"

@@ -4,18 +4,18 @@ import company from "@/data/company.json";
 
 const leaders = [
   {
-    name: "Mohan Raj",
-    role: "Founder & Managing Director",
-    image: "/images/people/leadership-01.jpg",
-    imageAlt: "Portrait of Mohan Raj, Founder & Managing Director of United Enterprises",
-    bio: "PLACEHOLDER: Over a decade of experience in cold chain logistics and seafood export operations across South India.",
+    name: company.contact.contactPerson,
+    role: "Chairman & Founder of United Enterprises",
+    image: "/images/people/leadership-02.jpg",
+    imageAlt: "Portrait of Senthil Kumar, Chairman & Founder of United Enterprises, wearing a dark suit",
+    bio: "Leads buyer consultations, cold storage planning, and export documentation for new accounts.",
   },
   {
-    name: company.contact.contactPerson,
-    role: company.contact.contactRole,
-    image: null,
-    imageAlt: "",
-    bio: "PLACEHOLDER: Leads buyer consultations, cold storage planning, and export documentation for new accounts.",
+    name: "Mohan Raj",
+    role: "Director & Head of Sales and Procurement",
+    image: "/images/people/leadership-01.jpg",
+    imageAlt: "Portrait of Mohan Raj, Director & Head of Sales and Procurement at United Enterprises",
+    bio: "Over a decade of experience in cold chain logistics and seafood export operations across South India.",
   },
 ];
 

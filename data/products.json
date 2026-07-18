@@ -254,8 +254,8 @@
       "haccp",
       "brc"
     ],
-    "image": null,
-    "imageAlt": "",
+    "image": "/images/products/indian-squid.jpg",
+    "imageAlt": "Whole squid with tentacles splayed, styled with herb and chili garnish",
     "description": "Tender, sweet-fleshed squid cleaned and graded whole, in rings, or as tubes and tentacles to buyer specification.",
     "featured": false
   },
@@ -278,8 +278,8 @@
     "certifications": [
       "haccp"
     ],
-    "image": "/images/products/cuttlefish.webp",
-    "imageAlt": "Illustration of a whole cuttlefish showing its mantle and tentacles",
+    "image": "/images/products/cuttlefish.jpg",
+    "imageAlt": "Whole cuttlefish showing its broad mantle, fin edge, and tentacles",
     "description": "Whole-cleaned cuttlefish with mantle and tentacles intact, block-frozen to preserve texture for grilling, frying, or stuffed preparations.",
     "featured": false
   },
@@ -304,7 +304,7 @@
       "haccp"
     ],
     "image": "/images/products/octopus.jpg",
-    "imageAlt": "Whole octopus with curled tentacles on a plain background",
+    "imageAlt": "Whole octopus viewed from above with arms spread symmetrically on a plain background",
     "description": "Whole octopus, cleaned and tenderized for consistent bite, IQF or ice-glazed to buyer specification for grill and salad applications.",
     "featured": true
   },

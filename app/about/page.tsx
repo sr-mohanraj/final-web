@@ -42,7 +42,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 opacity-30">
           <Image
             quality={82}
-            src="/images/facility/cold-storage-04-corridor.jpg"
+            src="/images/facility/cold-storage-05-packing-line.jpg"
             alt=""
             fill
             sizes="100vw"
@@ -151,8 +151,8 @@ export default function AboutPage() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
               quality={82}
-              src="/images/facility/cold-storage-01.jpg"
-              alt="Freezer room interior with blue and orange racking at the United Enterprises cold storage facility"
+              src="/images/processing/shrimp-sorting-01.jpg"
+              alt="Workers in hygienic gloves sorting freshly processed shrimp on a draining tray"
               fill
               sizes="(min-width: 640px) 45vw, 90vw"
               className="object-cover"

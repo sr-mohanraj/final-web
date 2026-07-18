@@ -20,24 +20,16 @@ export function Logo({
       // verbatim. Only compact mode (icon + "United Enterprises" only, tagline hidden) needs one.
       aria-label={compact ? "United Enterprises - Global Seafood Exports, home" : undefined}
     >
-      {/* Crest: concentric rings around the brand mark, evoking a quality/export seal */}
-      <span
-        className={clsx(
-          "relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-2 sm:h-12 sm:w-12",
-          inverted ? "ring-white/70" : "ring-navy-700 dark:ring-seafoam-400"
-        )}
-      >
-        <span className="relative block h-full w-full overflow-hidden rounded-full bg-white p-[3px] shadow-sm ring-1 ring-inset ring-maroon-500/40">
-          <Image
-            quality={82}
-            src="/images/brand/logomark-header.png"
-            alt=""
-            fill
-            sizes="48px"
-            className="rounded-full object-cover p-1"
-            priority
-          />
-        </span>
+      <span className="relative h-10 w-10 shrink-0 sm:h-20 sm:w-20">
+        <Image
+          quality={90}
+          src="/images/brand/logomark-header.png"
+          alt=""
+          fill
+          sizes="(min-width: 640px) 80px, 40px"
+          className="object-contain"
+          priority
+        />
       </span>
 
       {!compact && (
@@ -52,7 +44,7 @@ export function Logo({
           </span>
           <span
             className={clsx(
-              "mt-1 flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] sm:text-[10px]",
+              "mt-1 hidden items-center gap-1.5 text-[9px] font-semibold uppercase tracking-[0.22em] sm:flex sm:text-[10px]",
               inverted ? "text-white" : "text-maroon-500 dark:text-seafoam-400"
             )}
           >

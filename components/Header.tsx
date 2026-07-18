@@ -71,24 +71,20 @@ export function Header() {
           <div className="container-page flex items-center justify-between gap-4">
             <Logo inverted />
 
-            <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
               {NAV_LINKS.map((link) => {
                 const active = pathname === link.href;
                 return (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="focus-ring group relative whitespace-nowrap px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide text-white xl:px-3.5 xl:text-sm"
+                    className={clsx(
+                      "focus-ring whitespace-nowrap px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors duration-150 xl:px-3.5 xl:text-sm",
+                      active ? "text-seafoam-50 underline decoration-seafoam-300 decoration-2 underline-offset-[10px]" : "text-white hover:text-seafoam-100"
+                    )}
                     aria-current={active ? "page" : undefined}
                   >
                     {link.label}
-                    <span
-                      className={clsx(
-                        "absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-white transition-transform duration-200",
-                        active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                      )}
-                      aria-hidden
-                    />
                   </Link>
                 );
               })}
