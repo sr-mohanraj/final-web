@@ -118,7 +118,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Certifications & Compliance"
             title="Verified quality, on paper"
-            description="Download certificate PDFs for your supplier qualification records. All figures and documents shown are placeholders pending client-supplied originals."
+            description="Our processing and export operations are certified to the standards below. Certificate details shown are placeholders pending client-supplied originals."
           />
           <div className="mt-12">
             <CertificationsGrid />

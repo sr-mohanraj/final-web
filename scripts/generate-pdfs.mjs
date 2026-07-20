@@ -49,12 +49,14 @@ async function embedLogo(doc) {
   return doc.embedPng(bytes);
 }
 
-function drawFooter(page, font, pageNum, totalPages) {
+function drawFooter(page, font, pageNum, totalPages, includeDisclaimer = true) {
   const { width } = page.getSize();
-  page.drawText(
-    "PLACEHOLDER DOCUMENT - for demonstration purposes only. Replace with verified company content.",
-    { x: 50, y: 30, size: 8, font, color: GREY }
-  );
+  if (includeDisclaimer) {
+    page.drawText(
+      "PLACEHOLDER DOCUMENT - for demonstration purposes only. Replace with verified company content.",
+      { x: 50, y: 30, size: 8, font, color: GREY }
+    );
+  }
   page.drawText(`Page ${pageNum} of ${totalPages}`, {
     x: width - 100,
     y: 30,
@@ -82,7 +84,6 @@ async function generateCatalog() {
   const cover = doc.addPage([595.28, 841.89]);
   const { width, height } = cover.getSize();
   cover.drawRectangle({ x: 0, y: 0, width, height, color: NAVY });
-  cover.drawRectangle({ x: 0, y: height / 2 - 2, width, height: 4, color: MAROON });
   const coverLogoHeight = 64;
   const coverLogoWidth = (logo.width / logo.height) * coverLogoHeight;
   cover.drawImage(logo, { x: 50, y: height / 2 + 90, width: coverLogoWidth, height: coverLogoHeight });
@@ -107,14 +108,6 @@ async function generateCatalog() {
     font: italicFont,
     color: rgb(0.6, 0.75, 0.78),
   });
-  cover.drawText("PLACEHOLDER DOCUMENT - replace with final designed catalog before distribution.", {
-    x: 50,
-    y: 60,
-    size: 9,
-    font,
-    color: rgb(0.6, 0.65, 0.7),
-  });
-
   let pageNum = 2;
   for (let i = 0; i < products.length; i += perPage) {
     const page = doc.addPage([595.28, 841.89]);
@@ -143,7 +136,7 @@ async function generateCatalog() {
       });
       y -= 105;
     }
-    drawFooter(page, font, pageNum, totalPages);
+    drawFooter(page, font, pageNum, totalPages, false);
     pageNum += 1;
   }
 

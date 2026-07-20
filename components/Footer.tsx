@@ -13,7 +13,6 @@ export function Footer() {
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo inverted />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">{company.description}</p>
           <div className="mt-5 flex items-center gap-3">
             <a
               href={company.social.linkedin}
