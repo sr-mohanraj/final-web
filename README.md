@@ -13,7 +13,7 @@ processing and frozen fish export company based in Chennai, India. Built with Ne
 ## Tech stack
 
 - **Next.js 14** (App Router, TypeScript, static generation)
-- **Tailwind CSS** with a custom ocean blue + maroon design system (see `tailwind.config.ts`: `navy`/`teal`/`seafoam` are the ocean-blue family, `maroon` is the warm accent) and a bold Times New Roman type system throughout
+- **Tailwind CSS** with a custom ocean blue + maroon design system (see `tailwind.config.ts`: `navy`/`teal`/`seafoam` are the ocean-blue family, `maroon` is the warm accent) and a Fraunces (display) + Inter (body) type system, self-hosted via `next/font/google` (see `lib/fonts.ts`)
 - **Framer Motion** for scroll reveals, the rotating hero, and the mobile slide-in menu
 - **next-pwa** for the service worker, offline fallback, and install support
 - **react-hook-form + zod** for the RFQ (Request a Quote) and newsletter forms
@@ -56,6 +56,24 @@ All editable business content lives in `/data` as JSON:
 
 Edit these files and redeploy — no component changes needed. Product detail pages and the
 sitemap are generated automatically from `products.json`.
+
+## Typography (changed 2026-07-19)
+
+The whole site previously rendered in a plain `"Times New Roman", Times, Georgia, serif`
+system-font stack for *both* body text and headings (`tailwind.config.ts` had `sans` and
+`display` pointing at the same stack) — functional, but generic, and it read as an unstyled
+fallback rather than an intentional choice. Replaced with two real typefaces, self-hosted via
+`next/font/google` (`lib/fonts.ts`, no runtime requests to Google): **Fraunces** (`font-display`,
+weights 500/600/700 + italic) for headings, and **Inter** (`font-sans`, weights 400–700) for
+body text and UI labels. Both are wired through CSS variables into `tailwind.config.ts`, so
+every existing `font-display`/`font-sans` class across the codebase picked up the new fonts
+automatically — no component changes needed. Chosen with a nod to the reference site the client
+asked to benchmark against (visulux.webflow.io, an interior-design studio site) without copying
+its actual visual identity, which wouldn't fit a seafood exporter — Fraunces gives headings real
+presence the way that reference's display type does, while staying in the same "established
+trade house" register as the navy/maroon palette, rather than pivoting to a trendy lifestyle-brand
+look. Verified: clean build, lint, and 0 axe-core violations across all main pages, light and
+dark mode.
 
 ## Images & branding
 
