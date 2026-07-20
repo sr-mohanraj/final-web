@@ -6,10 +6,11 @@ import { MarketsMap } from "../MarketsMap";
 
 export function GlobalMarkets() {
   return (
-    <section className="bg-navy-50/60 py-20 dark:bg-navy-800/40 sm:py-28">
+    <section className="bg-navy-50/60 py-24 dark:bg-navy-800/40 sm:py-32">
       <div className="container-page">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <SectionHeading
+            number="03"
             eyebrow="Global Reach"
             title="Where our seafood travels"
             description="From our Chennai processing base, we ship to buyers across six regions worldwide."

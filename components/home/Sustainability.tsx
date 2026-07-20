@@ -24,7 +24,7 @@ const points = [
 
 export function Sustainability() {
   return (
-    <section className="container-page py-20 sm:py-28">
+    <section className="container-page py-24 sm:py-32">
       <div className="grid gap-12 overflow-hidden rounded-3xl bg-navy-800 lg:grid-cols-2">
         <div className="relative min-h-[280px]">
           <Image
@@ -38,6 +38,7 @@ export function Sustainability() {
         </div>
         <div className="flex flex-col justify-center p-8 sm:p-12">
           <SectionHeading
+            number="04"
             eyebrow="Sustainability & Traceability"
             title="Responsible sourcing, tracked from source to shipment."
             description="We believe reliable exports start with responsible sourcing decisions made long before product reaches our plant."

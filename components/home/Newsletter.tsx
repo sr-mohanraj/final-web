@@ -33,7 +33,7 @@ export function Newsletter() {
   };
 
   return (
-    <section className="container-page py-20 sm:py-24">
+    <section className="container-page py-24 sm:py-28">
       <Reveal>
         <div className="mx-auto flex max-w-3xl flex-col items-center rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 px-6 py-14 text-center sm:px-14">
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-seafoam-300">

@@ -10,68 +10,65 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Deep ocean blue - primary brand color (headings, dark backgrounds, nav)
+        // Deep Tide ocean blue, deepened toward a near-black indigo - primary
+        // brand color (headings, dark backgrounds, nav chrome)
         navy: {
-          DEFAULT: "#0B4C7A",
-          50: "#EAF3F9",
-          100: "#CDE4F2",
-          200: "#9BC8E3",
-          300: "#63A8D0",
-          400: "#3488B8",
-          500: "#146FA0",
-          600: "#0B4C7A",
-          700: "#083A5E",
-          800: "#062A45",
-          900: "#031A2C",
+          DEFAULT: "#1D4066",
+          50: "#EEF2F7",
+          100: "#D7E1EC",
+          200: "#AFC3D9",
+          300: "#7FA0BF",
+          400: "#4F79A0",
+          500: "#2F5980",
+          600: "#1D4066",
+          700: "#142E4A",
+          800: "#0C1D30",
+          900: "#060F1B",
         },
-        // Bright mid-tone ocean blue - icons, links, secondary CTAs
+        // Contemporary cyan-teal - icons, links, secondary CTAs
         teal: {
-          DEFAULT: "#0F7FB3",
-          50: "#E9F5FA",
-          100: "#C7E7F3",
-          200: "#96D0E8",
-          300: "#5FB6DA",
-          400: "#2F9AC7",
-          500: "#0F7FB3",
-          600: "#0C6591",
-          700: "#094D70",
-          800: "#063850",
-          900: "#04263A",
+          DEFAULT: "#128488",
+          50: "#E7F6F5",
+          100: "#C3EAE8",
+          200: "#8FD9D5",
+          300: "#57C1BC",
+          400: "#2AA6A1",
+          500: "#128488",
+          600: "#0D6A6D",
+          700: "#0A5254",
+          800: "#073B3D",
+          900: "#052729",
         },
-        // Light sky/ocean tint - dark-mode accent text, sea-foam highlights
+        // Bright teal-tinted highlight - dark-mode accent text, sea-foam highlights
         seafoam: {
-          DEFAULT: "#54B7E6",
-          50: "#EFFAFF",
-          100: "#D6F1FC",
-          200: "#AEE1F7",
-          300: "#82CEF0",
-          400: "#54B7E6",
-          500: "#2E9BCB",
-          600: "#1F7CA6",
-          700: "#185F80",
+          DEFAULT: "#4EC0B9",
+          50: "#EDFBFA",
+          100: "#CFF4F0",
+          200: "#9EE8E1",
+          300: "#6DD8CE",
+          400: "#47C2B7",
+          500: "#2E9E95",
+          600: "#217E77",
+          700: "#1A625D",
         },
+        // Warm ivory/linen - light-mode page background, dark-mode text
         ice: {
-          DEFAULT: "#F6FAFA",
+          DEFAULT: "#FAF6F0",
           100: "#FFFFFF",
-          200: "#F6FAFA",
-          300: "#EAF2F2",
+          200: "#FAF6F0",
+          300: "#F1E7DA",
         },
-        // Deep maroon - the warm accent for CTAs, paired with ocean blue
+        // Burnt terracotta - the single warm accent for CTAs, paired with ocean blue
         maroon: {
-          DEFAULT: "#8C1D2B",
-          50: "#FBEAEC",
-          100: "#F4C9CF",
-          200: "#E79AA5",
-          300: "#D96B7A",
-          400: "#B8384C",
-          500: "#8C1D2B",
-          600: "#6E1622",
-          700: "#551019",
-        },
-        // Bright banner colors reserved for the header and footer
-        bannerblue: {
-          DEFAULT: "#0072B5",
-          dark: "#00558A",
+          DEFAULT: "#B04A26",
+          50: "#FBF0EA",
+          100: "#F5DBCB",
+          200: "#E9B393",
+          300: "#DB8A5C",
+          400: "#C6642F",
+          500: "#B04A26",
+          600: "#8C3A1E",
+          700: "#6D2D18",
         },
       },
       fontFamily: {
@@ -82,8 +79,8 @@ const config: Config = {
         "8xl": "90rem",
       },
       boxShadow: {
-        card: "0 2px 8px 0 rgba(11, 76, 122, 0.08), 0 1px 2px 0 rgba(11, 76, 122, 0.05)",
-        "card-hover": "0 12px 32px -8px rgba(11, 76, 122, 0.22)",
+        card: "0 2px 8px 0 rgba(29, 64, 102, 0.08), 0 1px 2px 0 rgba(29, 64, 102, 0.05)",
+        "card-hover": "0 12px 32px -8px rgba(29, 64, 102, 0.22)",
       },
       keyframes: {
         "fade-up": {
@@ -100,7 +97,7 @@ const config: Config = {
         shimmer: "shimmer 2s infinite linear",
       },
       backgroundImage: {
-        "wave-gradient": "linear-gradient(135deg, #8C1D2B 0%, #B8384C 25%, #0F7FB3 60%, #0B4C7A 100%)",
+        "wave-gradient": "linear-gradient(135deg, #B04A26 0%, #C6642F 25%, #128488 60%, #1D4066 100%)",
       },
     },
   },

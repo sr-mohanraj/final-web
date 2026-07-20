@@ -41,7 +41,7 @@ export function Header() {
   const isHome = pathname === "/";
   // The homepage's hero has its own full-bleed photo for the nav to sit over while at the
   // very top of the page; every other page has plain content up there with no image behind
-  // it, so only the homepage gets the transparent/floating treatment - elsewhere this would
+  // it, so only the homepage gets the fully-transparent glass treatment - elsewhere this would
   // just be invisible white-on-white text.
   const transparentOverHero = isHome && !scrolled;
 
@@ -54,7 +54,7 @@ export function Header() {
         {!isHome && (
           <div
             className={clsx(
-              "overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out",
+              "overflow-hidden bg-navy-900 transition-[max-height,opacity] duration-300 ease-in-out",
               scrolled ? "max-h-0 opacity-0" : "max-h-10 opacity-100"
             )}
           >
@@ -63,48 +63,58 @@ export function Header() {
         )}
         <div
           className={clsx(
-            "w-full transition-[padding,box-shadow,background-color] duration-300 ease-in-out",
-            transparentOverHero ? "bg-transparent py-4" : "bg-bannerblue",
-            !transparentOverHero && (scrolled ? "py-2 shadow-card-hover" : "py-3")
+            "transition-[padding] duration-300 ease-in-out",
+            scrolled ? "px-2 py-2 sm:px-4 sm:py-3" : "px-3 py-3 sm:px-6 sm:py-4"
           )}
         >
-          <div className="container-page flex items-center justify-between gap-4">
-            <Logo inverted />
+          {/* Floating glass pill: the nav content lives in its own rounded, blurred bar
+              inset from the viewport edge, rather than a flush full-width color band. */}
+          <div
+            className={clsx(
+              "mx-auto w-full max-w-8xl rounded-2xl transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-in-out",
+              transparentOverHero
+                ? "border border-white/10 bg-white/[0.07] backdrop-blur-md"
+                : "border border-white/10 bg-navy-900/85 shadow-card-hover backdrop-blur-xl"
+            )}
+          >
+            <div className="flex items-center justify-between gap-4 px-4 py-2 sm:px-6">
+              <Logo inverted />
 
-            <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-              {NAV_LINKS.map((link) => {
-                const active = pathname === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={clsx(
-                      "focus-ring whitespace-nowrap px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors duration-150 xl:px-3.5 xl:text-sm",
-                      active ? "text-seafoam-50 underline decoration-seafoam-300 decoration-2 underline-offset-[10px]" : "text-white hover:text-seafoam-100"
-                    )}
-                    aria-current={active ? "page" : undefined}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
+              <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+                {NAV_LINKS.map((link) => {
+                  const active = pathname === link.href;
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={clsx(
+                        "focus-ring whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors duration-150 xl:px-3.5 xl:text-sm",
+                        active ? "bg-white/10 text-seafoam-200" : "text-white/85 hover:text-white"
+                      )}
+                      aria-current={active ? "page" : undefined}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </nav>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <ThemeToggle inverted className="hidden sm:flex" />
-              <Button href="/contact?intent=quote" className="hidden lg:inline-flex">
-                Request a Quote
-              </Button>
-              <button
-                type="button"
-                onClick={() => setMenuOpen(true)}
-                className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/15 lg:hidden"
-                aria-label="Open menu"
-                aria-haspopup="dialog"
-                aria-expanded={menuOpen}
-              >
-                <Menu className="h-6 w-6" aria-hidden />
-              </button>
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <ThemeToggle inverted className="hidden sm:flex" />
+                <Button href="/contact?intent=quote" className="hidden lg:inline-flex">
+                  Request a Quote
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(true)}
+                  className="focus-ring flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/15 lg:hidden"
+                  aria-label="Open menu"
+                  aria-haspopup="dialog"
+                  aria-expanded={menuOpen}
+                >
+                  <Menu className="h-6 w-6" aria-hidden />
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -27,7 +27,7 @@ export default function ExportPage() {
         <div className="absolute inset-0 opacity-25">
           <Image
             quality={82}
-            src="/images/hero/frozen-fish-retail.webp"
+            src="/images/facility/cold-storage-02-exit.jpg"
             alt=""
             fill
             sizes="100vw"
@@ -50,14 +50,14 @@ export default function ExportPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-24 sm:py-32">
         <SectionHeading eyebrow="Where We Ship" title="Our export markets" />
         <div className="mt-12">
           <MarketsMap />
         </div>
       </section>
 
-      <section className="bg-navy-50/60 py-20 dark:bg-navy-800/40 sm:py-28">
+      <section className="bg-navy-50/60 py-24 dark:bg-navy-800/40 sm:py-32">
         <div className="container-page">
           <SectionHeading
             eyebrow="Logistics"
@@ -114,7 +114,7 @@ export default function ExportPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-24 sm:py-32">
         <SectionHeading
           eyebrow="Export Documentation"
           title="Compliance &amp; paperwork, handled"

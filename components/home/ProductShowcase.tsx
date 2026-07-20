@@ -56,7 +56,7 @@ export function ProductShowcase() {
   const running = !userPaused && !isHovered && !isFocused;
 
   return (
-    <section className="bg-white py-20 dark:bg-navy-900 sm:py-28">
+    <section className="bg-white py-24 dark:bg-navy-900 sm:py-32">
       <div className="container-page">
         <SectionHeading align="center" eyebrow="Our Catalog" title="Our Products" className="mx-auto" />
       </div>

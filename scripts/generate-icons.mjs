@@ -4,7 +4,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 const SRC = "public/images/brand/logomark-source.png";
 const SRC_TRANSPARENT = "public/images/brand/logomark-transparent.png";
 const ICONS_DIR = "public/icons";
-const TEAL = "#0B4C7A";
+const TEAL = "#1D4066";
 
 async function ensureDir(dir) {
   await mkdir(dir, { recursive: true });

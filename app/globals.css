@@ -16,6 +16,9 @@
   }
 
   html {
+    /* Scroll easing is owned by SmoothScrollProvider (Lenis) when motion isn't
+       reduced; this CSS fallback only matters for the brief pre-hydration
+       window and for the reduced-motion path below, where it's forced to auto. */
     scroll-behavior: smooth;
     text-size-adjust: 100%;
   }
@@ -74,7 +77,7 @@
   @media (hover: hover) and (pointer: fine) {
     .hover-lift:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 32px -8px rgba(10, 37, 64, 0.18);
+      box-shadow: 0 12px 32px -8px rgba(12, 29, 48, 0.18);
     }
   }
 

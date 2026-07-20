@@ -3,7 +3,7 @@ import { mkdir } from "node:fs/promises";
 
 const SRC_TRANSPARENT = "public/images/brand/logomark-transparent.png";
 const SPLASH_DIR = "public/splash";
-const BACKGROUND = "#0B4C7A"; // navy-600, matches manifest theme_color family
+const BACKGROUND = "#1D4066"; // navy-600, matches manifest theme_color family
 
 // A representative (not exhaustive) set of iOS device splash sizes, covering the
 // most common iPhone/iPad classes in use. Apple ties apple-touch-startup-image

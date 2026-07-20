@@ -3,7 +3,7 @@ import clsx from "clsx";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 const base =
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 min-h-[44px] text-sm font-semibold tracking-wide transition-all duration-200 focus-ring disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 py-3 min-h-[44px] text-sm font-semibold tracking-wide transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-card-hover active:translate-y-0 active:scale-[0.98] active:shadow-none focus-ring disabled:opacity-50 disabled:pointer-events-none disabled:hover:translate-y-0 disabled:hover:shadow-none";
 
 const variants = {
   primary: "bg-maroon-500 text-white shadow-card hover:bg-maroon-600 active:bg-maroon-700",

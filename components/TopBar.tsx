@@ -3,7 +3,7 @@ import company from "@/data/company.json";
 
 export function TopBar() {
   return (
-    <div className="hidden bg-maroon-600 text-white sm:block">
+    <div className="hidden bg-navy-900 text-white sm:block">
       <div className="container-page flex items-center justify-between gap-6 py-1.5 text-xs">
         <div className="flex items-center gap-4">
           <span className="inline-flex items-center gap-1.5 text-white/85">

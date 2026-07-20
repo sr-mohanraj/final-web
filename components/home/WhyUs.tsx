@@ -28,7 +28,7 @@ const points = [
 
 export function WhyUs() {
   return (
-    <section className="container-page py-20 sm:py-28">
+    <section className="container-page py-24 sm:py-32">
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
         <Reveal>
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-card-hover sm:aspect-[5/4] lg:aspect-[4/5]">
@@ -45,6 +45,7 @@ export function WhyUs() {
 
         <div>
           <SectionHeading
+            number="01"
             eyebrow="Why United Enterprises"
             title="Cold chain discipline, built in-house."
             description="We control the parts of the process that determine whether seafood arrives the way it left: temperature, timing, and traceability."

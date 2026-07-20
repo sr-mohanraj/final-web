@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronDown, FileDown } from "lucide-react";
 import { Button } from "../ui/Button";
 
@@ -29,6 +29,7 @@ const INTERVAL_MS = 5500;
 
 export function Hero() {
   const [index, setIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -37,7 +38,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section className="relative flex min-h-[88vh] items-end overflow-hidden bg-navy-900 text-white sm:min-h-[92vh]">
+    <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-navy-900 text-white sm:min-h-[95vh]">
       <div className="absolute inset-0">
         <AnimatePresence mode="sync">
           <motion.div
@@ -48,18 +49,28 @@ export function Hero() {
             transition={{ duration: 1.2, ease: "easeInOut" }}
             className="absolute inset-0"
           >
-            <Image
-              // The first slide blocks LCP, so it gets a lower quality than the rest of the
-              // carousel - it's only on screen for a few seconds before crossfading anyway,
-              // and this is the single biggest lever on the site's Lighthouse mobile score.
-              quality={index === 0 ? 58 : 82}
-              src={SLIDES[index].src}
-              alt={SLIDES[index].alt}
-              fill
-              priority={index === 0}
-              sizes="100vw"
-              className="object-cover"
-            />
+            {/* Slow continuous zoom (Ken Burns) while a slide is on screen - skipped entirely
+                under reduced-motion, matching how the auto-advance interval above is already
+                skipped for the same users. */}
+            <motion.div
+              initial={reduceMotion ? undefined : { scale: 1.04 }}
+              animate={reduceMotion ? undefined : { scale: 1.14 }}
+              transition={reduceMotion ? undefined : { duration: (INTERVAL_MS / 1000) * SLIDES.length, ease: "linear" }}
+              className="absolute inset-0"
+            >
+              <Image
+                // The first slide blocks LCP, so it gets a lower quality than the rest of the
+                // carousel - it's only on screen for a few seconds before crossfading anyway,
+                // and this is the single biggest lever on the site's Lighthouse mobile score.
+                quality={index === 0 ? 58 : 82}
+                src={SLIDES[index].src}
+                alt={SLIDES[index].alt}
+                fill
+                priority={index === 0}
+                sizes="100vw"
+                className="object-cover"
+              />
+            </motion.div>
           </motion.div>
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/70 to-navy-900/30" />
@@ -70,12 +81,12 @@ export function Hero() {
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-900/75 to-transparent" />
       </div>
 
-      <div className="container-page relative z-10 pb-20 pt-40 sm:pb-28">
+      <div className="container-page relative z-10 pb-20 pt-40 sm:pb-28 sm:pt-52 lg:pt-56">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300 backdrop-blur-sm"
+          className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300 backdrop-blur-sm"
         >
           Chennai, India &middot; Seafood Processing &amp; Export
         </motion.p>
@@ -83,7 +94,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="max-w-3xl font-display text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl"
+          className="max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
         >
           A trusted cold chain, from harbour to your doorstep worldwide.
         </motion.h1>
@@ -91,7 +102,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-5 max-w-xl text-base leading-relaxed text-ice-200/90 sm:text-lg"
+          className="mt-6 max-w-xl text-base leading-relaxed text-ice-200/90 sm:text-lg"
         >
           United Enterprises processes and exports premium frozen shrimp, fish, and cephalopods -
           backed by our own 200 MT cold storage facility and disciplined, traceable cold chain.

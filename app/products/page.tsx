@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import Image from "next/image";
 import { FileDown } from "lucide-react";
-import { SectionHeading } from "@/components/SectionHeading";
 import { CatalogClient } from "@/components/products/CatalogClient";
 import products from "@/data/products.json";
 import type { Product } from "@/lib/types";
@@ -20,32 +20,52 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <section className="container-page py-16 sm:py-24">
-      <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-        <SectionHeading
-          as="h1"
-          eyebrow="Catalog"
-          title="Our full product range"
-          description="Filter by species category, processing type, or search directly. Every listing links to a detailed spec sheet and quote request."
-        />
-        <a
-          href="/documents/catalog.pdf"
-          className="focus-ring inline-flex shrink-0 items-center gap-2 rounded-full bg-navy-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-900 dark:bg-teal-600 dark:hover:bg-teal-700"
-        >
-          <FileDown className="h-4 w-4" aria-hidden />
-          Download Full Catalog (PDF)
-        </a>
-      </div>
+    <>
+      <section className="relative overflow-hidden bg-navy-900 py-24 text-white sm:py-32">
+        <div className="absolute inset-0 opacity-30">
+          <Image
+            quality={82}
+            src="/images/hero/frozen-fish-retail.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/80 to-navy-900/50" />
+        <div className="container-page relative z-10">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300">Catalog</p>
+          <h1 className="max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
+            Our full product range
+          </h1>
+          <p className="mt-5 max-w-xl text-ice-200/90">
+            Filter by species category, processing type, or search directly. Every listing links to a
+            detailed spec sheet and quote request.
+          </p>
+        </div>
+      </section>
 
-      <div className="mt-12">
-        {/* Visually-hidden: keeps heading levels sequential (h1 above, ProductCard's h3
-            inside the grid below) without duplicating the visible "Our full product range"
-            title on screen. */}
-        <h2 className="sr-only">Catalog results</h2>
-        <Suspense fallback={<div className="h-96" />}>
-          <CatalogClient products={products as Product[]} />
-        </Suspense>
-      </div>
-    </section>
+      <section className="container-page py-16 sm:py-24">
+        <div className="flex justify-end">
+          <a
+            href="/documents/catalog.pdf"
+            className="focus-ring inline-flex shrink-0 items-center gap-2 rounded-full bg-navy-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-900 dark:bg-teal-600 dark:hover:bg-teal-700"
+          >
+            <FileDown className="h-4 w-4" aria-hidden />
+            Download Full Catalog (PDF)
+          </a>
+        </div>
+
+        <div className="mt-8">
+          {/* Visually-hidden: keeps heading levels sequential (h1 in the hero above, ProductCard's
+              h3 inside the grid below) without duplicating the hero title on screen. */}
+          <h2 className="sr-only">Catalog results</h2>
+          <Suspense fallback={<div className="h-96" />}>
+            <CatalogClient products={products as Product[]} />
+          </Suspense>
+        </div>
+      </section>
+    </>
   );
 }

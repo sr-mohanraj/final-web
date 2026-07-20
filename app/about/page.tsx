@@ -42,7 +42,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 opacity-30">
           <Image
             quality={82}
-            src="/images/facility/cold-storage-05-packing-line.jpg"
+            src="/images/processing/seafood-processing-01-conveyor-sorting.jpg"
             alt=""
             fill
             sizes="100vw"
@@ -60,7 +60,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-24 sm:py-32">
         <div className="grid gap-10 lg:grid-cols-3 lg:gap-12">
           <SectionHeading
             eyebrow="Our Story"
@@ -97,7 +97,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-navy-50/60 py-20 dark:bg-navy-800/40 sm:py-28">
+      <section className="bg-navy-50/60 py-24 dark:bg-navy-800/40 sm:py-32">
         <div className="container-page">
           <SectionHeading eyebrow="Milestones" title="Company timeline" />
           <div className="mt-12">
@@ -106,14 +106,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-24 sm:py-32">
         <SectionHeading eyebrow="Leadership" title="The team behind our cold chain" />
         <div className="mt-12">
           <Leadership />
         </div>
       </section>
 
-      <section className="bg-navy-50/60 py-20 dark:bg-navy-800/40 sm:py-28">
+      <section className="bg-navy-50/60 py-24 dark:bg-navy-800/40 sm:py-32">
         <div className="container-page">
           <SectionHeading
             eyebrow="Certifications & Compliance"
@@ -126,7 +126,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-24 sm:py-32">
         <SectionHeading
           eyebrow="Facilities"
           title="Our cold storage & processing facility"
@@ -151,8 +151,8 @@ export default function AboutPage() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
               quality={82}
-              src="/images/processing/shrimp-sorting-01.jpg"
-              alt="Workers in hygienic gloves sorting freshly processed shrimp on a draining tray"
+              src="/images/facility/cold-storage-04-corridor.jpg"
+              alt="Corridor between temperature-controlled rooms at the cold storage facility"
               fill
               sizes="(min-width: 640px) 45vw, 90vw"
               className="object-cover"
@@ -161,8 +161,8 @@ export default function AboutPage() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
             <Image
               quality={82}
-              src="/images/facility/cold-storage-02-exit.jpg"
-              alt="Cold storage room exit door with temperature control panel at the processing facility"
+              src="/images/facility/cold-storage-01.jpg"
+              alt="Interior view of a temperature-controlled cold storage room at the facility"
               fill
               sizes="(min-width: 640px) 45vw, 90vw"
               className="object-cover"

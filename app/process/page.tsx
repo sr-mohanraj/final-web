@@ -58,7 +58,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-24 sm:py-32">
         <SectionHeading
           eyebrow="Freezing Methods"
           title="Matched to species and cut"
@@ -86,7 +86,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="bg-navy-50/60 py-20 dark:bg-navy-800/40 sm:py-28">
+      <section className="bg-navy-50/60 py-24 dark:bg-navy-800/40 sm:py-32">
         <div className="container-page">
           <SectionHeading
             eyebrow="Cold Chain & Traceability"
@@ -99,15 +99,15 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-24 sm:py-32">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <Reveal>
             <div className="grid grid-cols-2 gap-4">
               <div className="relative col-span-2 aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-card-hover">
                 <Image
                   quality={82}
-                  src="/images/products/trout-fillet-fresh.webp"
-                  alt="Freshly dressed whole fish arranged in an ice-filled cooler, ready for quality inspection"
+                  src="/images/processing/shrimp-sorting-01.jpg"
+                  alt="Workers in hygienic gloves sorting and grading freshly processed shrimp on a draining tray"
                   fill
                   sizes="(min-width: 1024px) 45vw, 90vw"
                   className="object-cover"
@@ -148,7 +148,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section id="sustainability" className="scroll-mt-24 bg-navy-50/60 py-20 dark:bg-navy-800/40 sm:py-28">
+      <section id="sustainability" className="scroll-mt-24 bg-navy-50/60 py-24 dark:bg-navy-800/40 sm:py-32">
         <div className="container-page">
           <SectionHeading
             eyebrow="Sustainability"
@@ -192,7 +192,7 @@ export default function ProcessPage() {
         </div>
       </section>
 
-      <section className="container-page py-20 sm:py-24">
+      <section className="container-page py-24 sm:py-28">
         <div className="grid gap-6 rounded-3xl bg-navy-800 p-10 text-white sm:grid-cols-2 sm:p-14">
           <div className="flex items-center gap-4">
             <Thermometer className="h-8 w-8 text-seafoam-300" aria-hidden />
