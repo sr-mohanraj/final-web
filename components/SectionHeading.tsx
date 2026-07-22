@@ -26,16 +26,16 @@ export function SectionHeading({
     <div className={clsx("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && number && (
         <div className={clsx("mb-3 flex items-center gap-3", align === "center" && "justify-center")}>
-          <span className="flex h-6 min-w-[2.25rem] items-center justify-center rounded-full bg-maroon-50 px-2 text-[11px] font-bold tabular-nums text-maroon-600 dark:bg-navy-800 dark:text-seafoam-300">
+          <span className="flex h-6 min-w-[2.25rem] items-center justify-center rounded-full bg-maroon-50 px-2 font-mono text-[11px] font-medium tabular-nums text-maroon-600 dark:bg-navy-800 dark:text-seafoam-300">
             {number}
           </span>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-maroon-500 dark:text-maroon-200">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-maroon-500 dark:text-maroon-200">
             {eyebrow}
           </p>
         </div>
       )}
       {eyebrow && !number && (
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-maroon-500 dark:text-maroon-200">
+        <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-maroon-500 dark:text-maroon-200">
           {eyebrow}
         </p>
       )}

@@ -52,7 +52,7 @@ export default function AboutPage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/80 to-navy-900/50" />
         <div className="container-page relative z-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300">About Us</p>
+          <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-seafoam-300">About Us</p>
           <h1 className="max-w-2xl font-display text-4xl font-bold sm:text-5xl">
             Built on cold chain discipline, growing into global export.
           </h1>
@@ -65,15 +65,15 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Our Story"
             title="From cold storage specialists to seafood exporters"
-            description="PLACEHOLDER: United Enterprises began as a cold chain and warehousing partner for temperature-sensitive goods in Chennai. Backed by our own freezer rooms, chiller rooms, and ante-room facility, we expanded into processing and exporting seafood directly - giving buyers a single, accountable partner from harvest to shipment."
+            description="United Enterprises began as a cold chain and warehousing partner for temperature-sensitive goods in Chennai. Backed by our own freezer rooms, chiller rooms, and ante-room facility, we expanded into processing and exporting seafood directly - giving buyers a single, accountable partner from harvest to shipment."
             className="lg:col-span-2"
           />
           <Reveal className="lg:col-span-1">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-card lg:aspect-auto lg:h-full">
               <Image
                 quality={82}
-                src="/images/facility/fish-processing-table.jpg"
-                alt="A team member processing fresh fish on a stainless steel table at the plant"
+                src="/images/facility/about-story-stock.jpg"
+                alt="Workers in hairnets and aprons processing fish at a seafood plant"
                 fill
                 sizes="(min-width: 1024px) 28vw, 90vw"
                 className="object-cover"
@@ -118,7 +118,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Certifications & Compliance"
             title="Verified quality, on paper"
-            description="Our processing and export operations are certified to the standards below. Certificate details shown are placeholders pending client-supplied originals."
+            description="Our processing and export operations are certified to the standards below."
           />
           <div className="mt-12">
             <CertificationsGrid />

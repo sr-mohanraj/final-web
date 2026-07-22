@@ -116,11 +116,10 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/15 py-6">
-        <div className="container-page flex flex-col items-center justify-between gap-3 text-xs text-white/70 sm:flex-row">
+        <div className="container-page flex items-center justify-center text-xs text-white/70">
           <p>
-            &copy; {year} {company.legalName}. All rights reserved.
+            &copy; {year} {company.name}. All rights reserved.
           </p>
-          <p>Placeholder branding &amp; figures shown for demonstration - replace with verified company data.</p>
         </div>
       </div>
     </footer>

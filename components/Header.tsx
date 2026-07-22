@@ -88,7 +88,7 @@ export function Header() {
                       key={link.href}
                       href={link.href}
                       className={clsx(
-                        "focus-ring whitespace-nowrap rounded-full px-3 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors duration-150 xl:px-3.5 xl:text-sm",
+                        "focus-ring whitespace-nowrap rounded-full px-3 py-2.5 font-mono text-[13px] font-medium uppercase tracking-wide transition-colors duration-150 xl:px-3.5 xl:text-sm",
                         active ? "bg-white/10 text-seafoam-200" : "text-white/85 hover:text-white"
                       )}
                       aria-current={active ? "page" : undefined}

@@ -37,7 +37,7 @@ export default function ExportPage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/85 to-navy-900/60" />
         <div className="container-page relative z-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300">
+          <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-seafoam-300">
             Export &amp; Global Markets
           </p>
           <h1 className="max-w-2xl font-display text-4xl font-bold sm:text-5xl">

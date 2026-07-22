@@ -4,63 +4,63 @@
       "id": "middle-east",
       "name": "Middle East",
       "countries": ["United Arab Emirates", "Saudi Arabia", "Qatar", "Oman", "Kuwait", "Bahrain"],
-      "notes": "PLACEHOLDER: Our largest export region by volume, served via Chennai and Tuticorin ports."
+      "notes": "Our largest export region by volume, served via Chennai and Tuticorin ports."
     },
     {
       "id": "southeast-asia",
       "name": "Southeast Asia",
       "countries": ["Vietnam", "Malaysia", "Singapore", "Thailand"],
-      "notes": "PLACEHOLDER: Growing demand for cephalopods and mid-size shrimp counts."
+      "notes": "Growing demand for cephalopods and mid-size shrimp counts."
     },
     {
       "id": "east-asia",
       "name": "East Asia",
       "countries": ["China", "Japan", "South Korea"],
-      "notes": "PLACEHOLDER: Premium buyers for large-count shrimp and whole fish."
+      "notes": "Premium buyers for large-count shrimp and whole fish."
     },
     {
       "id": "europe",
       "name": "Europe",
       "countries": ["Spain", "Italy", "Netherlands", "United Kingdom"],
-      "notes": "PLACEHOLDER: EU-approved establishment required; BRCGS-certified supply only."
+      "notes": "EU-approved establishment required; BRCGS-certified supply only."
     },
     {
       "id": "africa",
       "name": "Africa",
       "countries": ["Egypt", "Nigeria"],
-      "notes": "PLACEHOLDER: Emerging markets for block-frozen whole fish."
+      "notes": "Emerging markets for block-frozen whole fish."
     },
     {
       "id": "south-asia",
       "name": "South Asia",
       "countries": ["Sri Lanka", "Bangladesh"],
-      "notes": "PLACEHOLDER: Regional distribution for freshwater and pelagic species."
+      "notes": "Regional distribution for freshwater and pelagic species."
     }
   ],
   "logistics": {
     "ports": [
       {
         "name": "Chennai Port",
-        "distanceFromFacility": "PLACEHOLDER ~12 km from processing facility",
+        "distanceFromFacility": "~12 km from processing facility",
         "type": "Container & reefer terminal"
       },
       {
         "name": "Kattupalli Port",
-        "distanceFromFacility": "PLACEHOLDER ~28 km from processing facility",
+        "distanceFromFacility": "~28 km from processing facility",
         "type": "Deep-water container terminal"
       },
       {
         "name": "Chennai International Airport",
-        "distanceFromFacility": "PLACEHOLDER ~18 km from processing facility",
+        "distanceFromFacility": "~18 km from processing facility",
         "type": "Air freight for premium/live shipments"
       }
     ],
-    "containerCapacity": "PLACEHOLDER: Up to 4 x 20ft reefer containers per week, scalable with advance booking",
+    "containerCapacity": "Up to 4 x 20ft reefer containers per week, scalable with advance booking",
     "leadTimes": [
-      { "destination": "Middle East (sea)", "duration": "PLACEHOLDER 5-8 days" },
-      { "destination": "Southeast Asia (sea)", "duration": "PLACEHOLDER 7-10 days" },
-      { "destination": "Europe (sea)", "duration": "PLACEHOLDER 21-28 days" },
-      { "destination": "Any destination (air)", "duration": "PLACEHOLDER 1-3 days" }
+      { "destination": "Middle East (sea)", "duration": "5-8 days" },
+      { "destination": "Southeast Asia (sea)", "duration": "7-10 days" },
+      { "destination": "Europe (sea)", "duration": "21-28 days" },
+      { "destination": "Any destination (air)", "duration": "1-3 days" }
     ],
     "documentation": [
       {

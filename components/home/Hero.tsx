@@ -1,10 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown, FileDown } from "lucide-react";
 import { Button } from "../ui/Button";
+
+const HEADLINE = "A trusted cold chain, from harbour to your doorstep worldwide.";
+
+const headlineContainer = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.045, delayChildren: 0.15 } },
+};
+
+const headlineWord = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+};
 
 const SLIDES = [
   {
@@ -30,6 +42,7 @@ const INTERVAL_MS = 5500;
 export function Hero() {
   const [index, setIndex] = useState(0);
   const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -37,9 +50,18 @@ export function Hero() {
     return () => clearInterval(id);
   }, []);
 
+  // Small scroll-linked parallax on the whole image+gradient layer, on top of the
+  // per-slide Ken Burns zoom - the layer is oversized (top/bottom -80px) so the
+  // shift never exposes bare section background at either edge.
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 90]);
+
   return (
-    <section className="relative flex min-h-[92vh] items-end overflow-hidden bg-navy-900 text-white sm:min-h-[95vh]">
-      <div className="absolute inset-0">
+    <section
+      ref={sectionRef}
+      className="relative flex min-h-[92vh] items-end overflow-hidden bg-navy-900 text-white sm:min-h-[95vh]"
+    >
+      <motion.div className="absolute inset-x-0" style={{ top: -80, bottom: -80, y: parallaxY }}>
         <AnimatePresence mode="sync">
           <motion.div
             key={SLIDES[index].src}
@@ -78,25 +100,34 @@ export function Hero() {
         {/* Dedicated top-anchored darkening so the transparent nav's white text/logo stay
             legible over the photo regardless of how bright that specific slide is up there -
             independent of the two gradients above, which are tuned for the headline lower down. */}
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-navy-900/75 to-transparent" />
-      </div>
+        <div className="absolute inset-x-0 top-20 h-40 bg-gradient-to-b from-navy-900/75 to-transparent" />
+      </motion.div>
 
       <div className="container-page relative z-10 pb-20 pt-40 sm:pb-28 sm:pt-52 lg:pt-56">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300 backdrop-blur-sm"
+          className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 font-mono text-xs font-medium uppercase tracking-[0.2em] text-seafoam-300 backdrop-blur-sm"
         >
           Chennai, India &middot; Seafood Processing &amp; Export
         </motion.p>
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
+          initial={reduceMotion ? false : "hidden"}
+          animate="show"
+          variants={reduceMotion ? undefined : headlineContainer}
           className="max-w-4xl font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
         >
-          A trusted cold chain, from harbour to your doorstep worldwide.
+          {HEADLINE.split(" ").map((word, i) => (
+            <motion.span
+              key={i}
+              variants={reduceMotion ? undefined : headlineWord}
+              className="inline-block"
+            >
+              {word}
+              {i < HEADLINE.split(" ").length - 1 ? " " : ""}
+            </motion.span>
+          ))}
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 20 }}

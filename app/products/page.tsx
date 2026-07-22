@@ -35,7 +35,7 @@ export default function ProductsPage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/80 to-navy-900/50" />
         <div className="container-page relative z-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300">Catalog</p>
+          <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-seafoam-300">Catalog</p>
           <h1 className="max-w-2xl font-display text-4xl font-bold tracking-tight sm:text-5xl">
             Our full product range
           </h1>

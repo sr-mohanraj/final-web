@@ -31,7 +31,7 @@ export function ProcessSnapshot() {
               href={`/process#${process.id}`}
               className="focus-ring hover-lift group relative flex h-full flex-col rounded-2xl border border-navy-100 bg-white p-6 shadow-card transition-shadow dark:border-navy-700 dark:bg-navy-800"
             >
-              <span className="absolute right-5 top-5 font-display text-sm font-semibold tabular-nums text-navy-100 dark:text-navy-700">
+              <span className="absolute right-5 top-5 font-mono text-sm font-medium tabular-nums text-navy-200 dark:text-navy-700">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-600 dark:bg-navy-700 dark:text-seafoam-400">

@@ -34,7 +34,7 @@ export default function ProcessPage() {
         <div className="absolute inset-0">
           <Image
             quality={82}
-            src="/images/facility/cold-storage-05-packing-line.jpg"
+            src="/images/facility/process-hero-stock.jpg"
             alt=""
             fill
             sizes="100vw"
@@ -45,7 +45,7 @@ export default function ProcessPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-navy-900/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-navy-900/70 via-navy-900/20 to-transparent" />
         <div className="container-page relative z-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-seafoam-300">
+          <p className="mb-4 font-mono text-xs font-medium uppercase tracking-[0.2em] text-seafoam-300">
             Process &amp; Quality
           </p>
           <h1 className="max-w-2xl font-display text-4xl font-bold sm:text-5xl">

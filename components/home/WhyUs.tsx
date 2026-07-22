@@ -34,8 +34,8 @@ export function WhyUs() {
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-card-hover sm:aspect-[5/4] lg:aspect-[4/5]">
             <Image
               quality={82}
-              src="/images/facility/cold-storage-03-racking.jpg"
-              alt="Interior of United Enterprises' cold storage facility, showing racking inside a freezer room"
+              src="/images/facility/cold-storage-worker-stock.jpg"
+              alt="A worker moving through a temperature-controlled cold storage facility with racked shelving"
               fill
               sizes="(min-width: 1024px) 45vw, 90vw"
               className="object-cover"
