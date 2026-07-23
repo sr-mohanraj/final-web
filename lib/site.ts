@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.united-enterprises.example";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://unitedseafood.in";
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },

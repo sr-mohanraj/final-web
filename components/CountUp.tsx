@@ -19,12 +19,11 @@ export function CountUp({
 
   useEffect(() => {
     const node = ref.current;
+    // Not in view yet (or a non-scrolling crawler render) - leave the real value
+    // that's already in the markup alone rather than resetting it to 0, so search
+    // crawlers and no-JS/reduced-motion users always see the correct figure.
     if (!node || !inView) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      node.textContent = `${value}${suffix}`;
-      return;
-    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const controls = animate(0, value, {
       duration,
@@ -38,7 +37,8 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className}>
-      0{suffix}
+      {value}
+      {suffix}
     </span>
   );
 }

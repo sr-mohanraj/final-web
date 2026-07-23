@@ -53,6 +53,9 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
 
   const certLookup = new Map(certificationsData.map((c) => [c.id, c]));
 
+  // No `offers`/price here by design: this is a B2B, quote-based catalog with no
+  // fixed retail price, and Google's structured-data guidelines treat a fabricated
+  // price (e.g. "0") as invalid/misleading data rather than a harmless placeholder.
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -61,14 +64,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
     category: CATEGORY_LABELS[product.category],
     image: product.image ? `${SITE_URL}${product.image}` : undefined,
     brand: { "@type": "Brand", name: "United Enterprises" },
-    offers: {
-      "@type": "Offer",
-      availability: "https://schema.org/InStock",
-      priceCurrency: "USD",
-      price: "0",
-      url: `${SITE_URL}/products/${product.id}`,
-      seller: { "@type": "Organization", name: "United Enterprises" },
-    },
+    url: `${SITE_URL}/products/${product.id}`,
   };
 
   return (
